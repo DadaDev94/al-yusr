@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "title": "Al-Yusr Islamic Institute",
+    "description": "Qur'an, Tajwid, Fiqh, Sīra, Qur'anic Sciences and Arabic reading online, in small supervised cohorts."
+  },
+  "brand": {
+    "arabic": "المعهد الإسلامي اليُسْر",
+    "tagline": "Learning made easy"
+  },
+  "nav": {
+    "home": "Home",
+    "formations": "Courses",
+    "inscription": "Enrol",
+    "evaluation": "Placement test",
+    "language": "Language"
+  },
+  "hero": {
+    "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "title": "Learn the Qur'an and Islamic sciences, step by step, in a small group",
+    "subtitle": "Cohorts of no more than 10 students, guided by qualified teachers, at times designed for you: evenings and weekends.",
+    "cta": "Enrol",
+    "cta2": "Explore our courses"
+  },
+  "verse": {
+    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "translation": "“For indeed, with hardship comes ease.” (Surah Ash-Sharh, 94:5)"
+  },
+  "values": [
+    {
+      "title": "Small cohorts",
+      "text": "10 students at most per group, so each one gets real follow-up."
+    },
+    {
+      "title": "Placement test",
+      "text": "A level test puts you in the right group from day one."
+    },
+    {
+      "title": "Flexible hours",
+      "text": "Evening and weekend classes that fit around work and studies."
+    },
+    {
+      "title": "WhatsApp follow-up",
+      "text": "Class reminders, homework and contact with your teacher on WhatsApp."
+    }
+  ],
+  "formations": {
+    "title": "Our courses",
+    "subtitle": "Three programmes to start with, opened as soon as a cohort has at least 7 confirmed students.",
+    "forYou": "This programme is for you if…",
+    "evaluationRequired": "Placement test on entry",
+    "chooseModules": "As a bundle or subject by subject",
+    "items": {
+      "trio": {
+        "name": "The Trio: Fiqh · Sīra · Qur'anic Sciences",
+        "short": "The three pillars for understanding and practising your faith.",
+        "forYou": "You want a complete, structured programme to understand your practice, the life of the Prophet ﷺ and the Book of Allah.",
+        "modules": {
+          "fiqh": "Fiqh al-ʿIbādāt: jurisprudence of worship",
+          "sira": "Sīra an-Nabawiyya: biography of the Prophet ﷺ",
+          "sciences_coran": "Qur'anic Sciences: revelation, compilation, exegesis"
+        }
+      },
+      "coran_tajwid": {
+        "name": "Qur'an & Tajwid",
+        "short": "Read the Qur'an correctly with the rules of Tajwid.",
+        "forYou": "You read with difficulty, want to correct your recitation or deepen your knowledge of Tajwid."
+      },
+      "lecture_arabe": {
+        "name": "Arabic reading",
+        "short": "Learn to read and write Arabic, from the alphabet to fluent reading.",
+        "forYou": "You are starting from scratch or want to read more fluently."
+      }
+    },
+    "levels": "Levels: complete beginner · intermediate · advanced"
+  },
+  "steps": {
+    "title": "How to join Al-Yusr",
+    "items": [
+      {
+        "title": "Enrol",
+        "text": "Choose your courses and preferred time slots."
+      },
+      {
+        "title": "Take the test",
+        "text": "A short assessment for Qur'an and Arabic."
+      },
+      {
+        "title": "Confirm",
+        "text": "Receive your cohort, time slot and fee on WhatsApp."
+      },
+      {
+        "title": "BismiLlah!",
+        "text": "Pay by Wave, Orange Money or card, and begin."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Fees",
+    "subtitle": "Monthly fees in CFA francs (FCFA). A specific rate applies to students living outside Senegal.",
+    "national": "Residents of Senegal",
+    "diaspora": "Diaspora (outside Senegal)",
+    "registration": "Registration fee",
+    "perMonth": "/ month",
+    "soon": "Announced soon",
+    "payment": "Pay by Wave, Orange Money, Free Money or bank card."
+  },
+  "slots": {
+    "weekend_soir": "Weekend evenings",
+    "semaine_soir": "Weekday evenings",
+    "weekend_matin": "Weekend mornings",
+    "flexible": "Very flexible"
+  },
+  "levelsList": {
+    "grand_debutant": "Complete beginner: I cannot read yet",
+    "intermediaire": "Intermediate: I read with difficulty",
+    "avance": "Advanced: I know the basics of Tajwid",
+    "ne_sait_pas": "I don't know my level"
+  },
+  "form": {
+    "title": "Pre-registration",
+    "subtitle": "Free and with no commitment. We will contact you on WhatsApp to confirm your cohort.",
+    "identity": "Your details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gender": "I am",
+    "genderF": "A woman",
+    "genderM": "A man",
+    "whatsapp": "WhatsApp number",
+    "whatsappHelp": "Including country code, e.g. +221 77 123 45 67",
+    "email": "Email (optional)",
+    "country": "Country of residence",
+    "countryOther": "Other country",
+    "city": "City",
+    "formationsTitle": "Courses you are interested in",
+    "trioWhole": "The full Trio",
+    "trioOr": "or only some subjects:",
+    "levelTitle": "Your Qur'an reading level",
+    "slotsTitle": "Possible time slots (several choices)",
+    "message": "A question or a particular need? (optional)",
+    "consent": "I agree to be contacted on WhatsApp by Al-Yusr Institute about my registration.",
+    "submit": "Send my pre-registration",
+    "sending": "Sending…",
+    "errorRequired": "Please fill in the required fields and choose at least one course and one time slot.",
+    "errorServer": "Something went wrong. Please try again or message us on WhatsApp.",
+    "successTitle": "Pre-registration received, BarakaLlahu fikum!",
+    "successText": "Next step: the placement test. It takes about 10 minutes.",
+    "successCta": "Take the test now",
+    "successLater": "You can also take it later using the link sent to you on WhatsApp.",
+    "zoneNational": "National rate (Senegal)",
+    "zoneDiaspora": "Diaspora rate"
+  },
+  "evaluation": {
+    "title": "Placement test",
+    "subtitle": "This assessment helps us place you in the right cohort. There is no good or bad score: simply be yourself.",
+    "missing": "Invalid test link. Please pre-register first.",
+    "coranTitle": "1. Qur'an reading",
+    "coranText": "Record yourself reading the passage below, at your own pace. If you cannot read yet, simply record Al-Fātiḥa as you know it, or skip this step.",
+    "passage": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+    "record": "Start recording",
+    "stop": "Stop",
+    "again": "Record again",
+    "micError": "Cannot access the microphone. Please check your browser permissions.",
+    "skip": "I cannot read yet",
+    "arabeTitle": "2. Arabic reading",
+    "arabeText": "Choose the correct answer. If you don't know, choose “I don't know”.",
+    "dontKnow": "I don't know",
+    "questions": [
+      {
+        "q": "Which letter is this: ب ?",
+        "options": [
+          "Bā'",
+          "Tā'",
+          "Nūn"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "How is this read: مَ ?",
+        "options": [
+          "Mi",
+          "Ma",
+          "Mu"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Which word means “book”: كِتَابٌ ?",
+        "options": [
+          "Kitābun",
+          "Kātibun",
+          "Maktabun"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "In « الشَّمْس », is the lām pronounced?",
+        "options": [
+          "Yes",
+          "No (sun letter)"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What does « مَدْرَسَةٌ » mean?",
+        "options": [
+          "House",
+          "School",
+          "Mosque"
+        ],
+        "answer": 1
+      }
+    ],
+    "submit": "Send my test",
+    "sending": "Sending…",
+    "successTitle": "Test sent!",
+    "successText": "A teacher will listen to your recording. You will receive your level and cohort on WhatsApp, in shā' Allah."
+  },
+  "whatsapp": {
+    "label": "Message us on WhatsApp",
+    "message": "Assalamu alaykum, I would like information about Al-Yusr Institute."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "contact": "Contact",
+    "legal": "Legal notice & terms",
+    "privacy": "Privacy"
+  },
+  "demo": "Demo mode: the database is not connected yet, so your submission was not saved."
+}

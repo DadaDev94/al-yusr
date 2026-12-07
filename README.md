@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Institut Islamique Al-Yusr — application web
 
-## Getting Started
+Phase 1 (pré-lancement) : site vitrine, pré-inscription, test de niveau et back-office de constitution des cohortes.
+Disponible en **français, anglais et arabe** (l'arabe s'affiche de droite à gauche).
 
-First, run the development server:
+## Choix techniques
+
+| Élément | Choix | Pourquoi |
+|---|---|---|
+| Langage | **TypeScript** | Typage strict, moins d'erreurs en production |
+| Framework | **Next.js 16** (App Router) + **Tailwind CSS 4** | Pages rapides, bon référencement, PWA possible plus tard |
+| Base de données, fichiers, comptes | **Supabase** (PostgreSQL), région **Paris (eu-west-3)** | Datacenter le plus proche de Dakar, sauvegardes, authentification prête pour la phase 2 |
+| Hébergement | **Vercel**, région **cdg1 (Paris)** | Déploiement automatique, HTTPS et CDN mondial (Dakar, Europe, diaspora) |
+| Langues | Routage `/fr`, `/en`, `/ar` + dictionnaires dans `src/i18n/dictionaries/` | Natif Next.js, aucune dépendance |
+| Communication | WhatsApp : liens `wa.me` (phase 1), puis WhatsApp Cloud API pour les rappels automatiques (phase 2) | |
+| Paiement (à venir) | Agrégateur **PayDunya** : Wave, Orange Money, Free Money, carte | Acteur sénégalais, tous les moyens locaux |
+
+**Coût mensuel estimé au lancement :** Vercel Pro environ 20 $ + Supabase Pro environ 25 $, soit environ **27 000 FCFA/mois**.
+Pendant le développement, les offres gratuites suffisent. Attention : l'offre gratuite de Vercel (Hobby) est interdite à l'usage commercial. Il faut passer en Pro avant d'encaisser des paiements.
+
+## Lancer en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # puis compléter
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sans les variables Supabase, l'app fonctionne en **mode démonstration** : les formulaires s'affichent mais rien n'est enregistré.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mettre en place Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Créer un projet sur supabase.com, région **West EU (Paris)**.
+2. SQL Editor : exécuter `supabase/migrations/0001_init.sql`. Le script crée les tables, la règle des 10 élèves par cohorte, les tarifs et le bucket audio privé.
+3. Copier `URL` et la clé `service_role` dans `.env.local`.
+4. Renseigner les montants en FCFA (national / diaspora) dans `src/lib/catalog.ts`. Ils pourront ensuite être lus depuis la table `tarifs`.
 
-## Learn More
+## Déployer sur Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Pousser le dépôt sur GitHub, puis l'importer dans Vercel.
+2. Settings → Functions → Region : **cdg1 (Paris)**.
+3. Ajouter les variables de `.env.example` dans Settings → Environment Variables.
+4. Brancher le domaine **institut-alyusr.com** (enregistré chez Cloudflare) :
+   - Vercel → Settings → Domains → ajouter `institut-alyusr.com` et `www.institut-alyusr.com` (redirection de www vers le domaine principal).
+   - Cloudflare → DNS : créer les enregistrements indiqués par Vercel (en général `A @ → 76.76.21.21` et `CNAME www → cname.vercel-dns.com`), en mode **DNS only** (nuage gris).
+   - Cloudflare → SSL/TLS : mode **Full (strict)** si le proxy est activé plus tard.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/[lang]/            pages (accueil, formations, inscription, evaluation, admin)
+  i18n/                  langues : config + dictionnaires fr / en / ar
+  lib/catalog.ts         offre, créneaux, niveaux, seuils 7/10, tarifs
+  lib/supabase.ts        accès base (serveur uniquement)
+  lib/whatsapp.ts        liens WhatsApp, normalisation des numéros
+  proxy.ts               redirection de langue + protection du back-office
+supabase/migrations/     schéma SQL
+public/brand/            logo vectoriel extrait de la charte
+```
 
-## Deploy on Vercel
+## Ajouter ou modifier un texte
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Modifier la même clé dans les trois fichiers `src/i18n/dictionaries/fr.json`, `en.json` et `ar.json`.
+TypeScript signale une clé manquante au moment de la compilation.

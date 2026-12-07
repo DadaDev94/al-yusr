@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Charte graphique Al-Yusr */
+@theme {
+  --color-vert: #153f34;        /* Vert profond — couleur principale */
+  --color-vert-texte: #125045;  /* Vert utilisé pour le texte dans la charte */
+  --color-vert-clair: #e3ece8;
+  --color-or: #d2b583;          /* Or — la lumière */
+  --color-or-fonce: #b8975c;
+  --color-creme: #f6f1e5;       /* Crème — fonds */
+
+  --font-sans: var(--font-body), "Gill Sans", "Gill Sans MT", system-ui, sans-serif;
+  --font-display: var(--font-title), "Gilroy", system-ui, sans-serif;
+  --font-arabic: var(--font-ar), "Noto Naskh Arabic", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-creme);
+  color: var(--color-vert-texte);
+  font-family: var(--font-sans);
+}
+
+/* En arabe, toute l'interface passe en police arabe */
+html[lang="ar"] body,
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+}
+html[lang="ar"] body {
+  line-height: 1.9;
+}
+
+.font-quran {
+  font-family: var(--font-arabic);
+  line-height: 2.2;
+}
+
+/* Losange : élément « repère » de la charte */
+.losange {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.input {
+  @apply w-full rounded-lg border border-vert/20 bg-white px-3 py-2.5 text-vert-texte outline-none transition focus:border-or focus:ring-2 focus:ring-or/40;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-vert px-6 py-3 font-semibold text-creme shadow-sm transition hover:bg-vert-texte disabled:opacity-60;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-or px-6 py-3 font-semibold text-vert shadow-sm transition hover:bg-or-fonce;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-or px-6 py-3 font-semibold text-or transition hover:bg-or hover:text-vert;
 }

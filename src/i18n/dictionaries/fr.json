@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "title": "Institut Islamique Al-Yusr",
+    "description": "Coran, Tajwid, Fiqh, Sīra, Sciences du Coran et Lecture arabe en ligne, en petites cohortes encadrées."
+  },
+  "brand": {
+    "arabic": "المعهد الإسلامي اليُسْر",
+    "tagline": "L'apprentissage rendu facile"
+  },
+  "nav": {
+    "home": "Accueil",
+    "formations": "Formations",
+    "inscription": "Je m'inscris",
+    "evaluation": "Test de niveau",
+    "language": "Langue"
+  },
+  "hero": {
+    "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "title": "Apprenez le Coran et les sciences islamiques, pas à pas, en petit groupe",
+    "subtitle": "Des cohortes de 10 élèves au plus, guidées par des enseignants qualifiés, à des horaires pensés pour vous : le soir et le week-end.",
+    "cta": "Je m'inscris",
+    "cta2": "Découvrir les formations"
+  },
+  "verse": {
+    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "translation": "« À côté de la difficulté est, certes, une facilité. » (Sourate Ash-Sharh, 94:5)"
+  },
+  "values": [
+    {
+      "title": "Petites cohortes",
+      "text": "10 élèves maximum par groupe pour un suivi réel de chacun."
+    },
+    {
+      "title": "Évaluation d'entrée",
+      "text": "Un test de niveau pour vous placer dans le bon groupe dès le départ."
+    },
+    {
+      "title": "Horaires adaptés",
+      "text": "Cours en soirée et le week-end, compatibles avec le travail et les études."
+    },
+    {
+      "title": "Suivi sur WhatsApp",
+      "text": "Rappels de cours, devoirs et échanges avec votre enseignant sur WhatsApp."
+    }
+  ],
+  "formations": {
+    "title": "Nos formations",
+    "subtitle": "Trois parcours pour commencer, ouverts dès que la cohorte réunit au moins 7 élèves confirmés.",
+    "forYou": "Ce parcours est fait pour vous si…",
+    "evaluationRequired": "Test de niveau à l'entrée",
+    "chooseModules": "En bloc ou matière par matière",
+    "items": {
+      "trio": {
+        "name": "Le Trio : Fiqh · Sīra · Sciences du Coran",
+        "short": "Les trois piliers pour comprendre et pratiquer sa religion.",
+        "forYou": "Vous souhaitez une formation complète et structurée, et comprendre votre pratique, la vie du Prophète ﷺ et le Livre d'Allah.",
+        "modules": {
+          "fiqh": "Fiqh al-ʿIbādāt : la jurisprudence des actes d'adoration",
+          "sira": "Sīra an-Nabawiyya : la biographie du Prophète ﷺ",
+          "sciences_coran": "Sciences du Coran : révélation, compilation, exégèse"
+        }
+      },
+      "coran_tajwid": {
+        "name": "Coran & Tajwid",
+        "short": "Lire le Coran correctement avec les règles du Tajwid.",
+        "forYou": "Vous lisez avec difficulté, vous voulez corriger votre récitation ou approfondir les règles du Tajwid."
+      },
+      "lecture_arabe": {
+        "name": "Lecture arabe",
+        "short": "Apprendre à lire et écrire l'arabe, du premier alphabet à la lecture fluide.",
+        "forYou": "Vous partez de zéro ou vous souhaitez gagner en fluidité de lecture."
+      }
+    },
+    "levels": "Niveaux : grand débutant · intermédiaire · avancé"
+  },
+  "steps": {
+    "title": "Comment rejoindre Al-Yusr ?",
+    "items": [
+      {
+        "title": "Je m'inscris",
+        "text": "Je choisis mes formations et mes créneaux préférés."
+      },
+      {
+        "title": "Je passe le test",
+        "text": "Une courte évaluation pour le Coran et l'arabe."
+      },
+      {
+        "title": "Je confirme",
+        "text": "Je reçois sur WhatsApp ma cohorte, mon créneau et mon tarif."
+      },
+      {
+        "title": "BismiLlah !",
+        "text": "Je règle par Wave, Orange Money ou carte, et je commence."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Tarifs",
+    "subtitle": "Tarifs mensuels en FCFA. Un tarif spécifique s'applique aux élèves résidant hors du Sénégal.",
+    "national": "Résidents au Sénégal",
+    "diaspora": "Diaspora (hors Sénégal)",
+    "registration": "Frais d'inscription",
+    "perMonth": "/ mois",
+    "soon": "Communiqué prochainement",
+    "payment": "Paiement par Wave, Orange Money, Free Money ou carte bancaire."
+  },
+  "slots": {
+    "weekend_soir": "Week-end, en soirée",
+    "semaine_soir": "En semaine, en soirée",
+    "weekend_matin": "Week-end, le matin",
+    "flexible": "Très flexible"
+  },
+  "levelsList": {
+    "grand_debutant": "Grand débutant : je ne sais pas encore lire",
+    "intermediaire": "Intermédiaire : je lis avec difficulté",
+    "avance": "Avancé : je connais les bases du Tajwid",
+    "ne_sait_pas": "Je ne sais pas évaluer mon niveau"
+  },
+  "form": {
+    "title": "Pré-inscription",
+    "subtitle": "Gratuite et sans engagement. Nous vous recontactons sur WhatsApp pour confirmer votre cohorte.",
+    "identity": "Vos coordonnées",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "gender": "Je suis",
+    "genderF": "Une femme",
+    "genderM": "Un homme",
+    "whatsapp": "Numéro WhatsApp",
+    "whatsappHelp": "Avec l'indicatif du pays, ex. +221 77 123 45 67",
+    "email": "E-mail (facultatif)",
+    "country": "Pays de résidence",
+    "countryOther": "Autre pays",
+    "city": "Ville",
+    "formationsTitle": "Formations souhaitées",
+    "trioWhole": "Le Trio complet",
+    "trioOr": "ou seulement certaines matières :",
+    "levelTitle": "Votre niveau de lecture du Coran",
+    "slotsTitle": "Créneaux possibles (plusieurs choix)",
+    "message": "Une question, un besoin particulier ? (facultatif)",
+    "consent": "J'accepte d'être contacté(e) sur WhatsApp par l'Institut Al-Yusr au sujet de mon inscription.",
+    "submit": "Envoyer ma pré-inscription",
+    "sending": "Envoi…",
+    "errorRequired": "Merci de remplir les champs obligatoires et de choisir au moins une formation et un créneau.",
+    "errorServer": "Une erreur est survenue. Merci de réessayer ou de nous écrire sur WhatsApp.",
+    "successTitle": "Pré-inscription reçue, BarakaLlahu fikum !",
+    "successText": "Prochaine étape : le test de niveau. Il prend environ 10 minutes.",
+    "successCta": "Passer le test maintenant",
+    "successLater": "Vous pourrez aussi le passer plus tard depuis le lien reçu sur WhatsApp.",
+    "zoneNational": "Tarif national (Sénégal)",
+    "zoneDiaspora": "Tarif diaspora"
+  },
+  "evaluation": {
+    "title": "Test de niveau",
+    "subtitle": "Cette évaluation nous permet de vous placer dans la cohorte adaptée. Il n'y a ni bonne ni mauvaise note : soyez simplement vous-même.",
+    "missing": "Lien de test invalide. Merci de vous pré-inscrire d'abord.",
+    "coranTitle": "1. Lecture du Coran",
+    "coranText": "Enregistrez-vous en lisant le passage ci-dessous, à votre rythme. Si vous ne savez pas encore lire, enregistrez simplement la Fātiḥa telle que vous la connaissez, ou passez cette étape.",
+    "passage": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+    "record": "Commencer l'enregistrement",
+    "stop": "Arrêter",
+    "again": "Recommencer",
+    "micError": "Impossible d'accéder au micro. Vérifiez les autorisations de votre navigateur.",
+    "skip": "Je ne sais pas encore lire",
+    "arabeTitle": "2. Lecture arabe",
+    "arabeText": "Choisissez la bonne réponse. Si vous ne savez pas, choisissez « Je ne sais pas ».",
+    "dontKnow": "Je ne sais pas",
+    "questions": [
+      {
+        "q": "Quelle est cette lettre : ب ?",
+        "options": [
+          "Bā'",
+          "Tā'",
+          "Nūn"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Comment se lit : مَ ?",
+        "options": [
+          "Mi",
+          "Ma",
+          "Mu"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Quel mot signifie « livre » : كِتَابٌ ?",
+        "options": [
+          "Kitābun",
+          "Kātibun",
+          "Maktabun"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Dans « الشَّمْس », le lām se prononce-t-il ?",
+        "options": [
+          "Oui",
+          "Non (lettre solaire)"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Que signifie « مَدْرَسَةٌ » ?",
+        "options": [
+          "Maison",
+          "École",
+          "Mosquée"
+        ],
+        "answer": 1
+      }
+    ],
+    "submit": "Envoyer mon test",
+    "sending": "Envoi…",
+    "successTitle": "Test envoyé !",
+    "successText": "Un enseignant écoute votre enregistrement. Vous recevrez votre niveau et votre cohorte sur WhatsApp, in shā' Allah."
+  },
+  "whatsapp": {
+    "label": "Écrire sur WhatsApp",
+    "message": "Assalamu alaykum, je souhaite des informations sur l'Institut Al-Yusr."
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "contact": "Contact",
+    "legal": "Mentions légales et CGV",
+    "privacy": "Confidentialité"
+  },
+  "demo": "Mode démonstration : la base de données n'est pas encore connectée, votre envoi n'a pas été enregistré."
+}
