@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formations } from "@/lib/catalog";
-import { formatPhone, whatsappLink } from "@/lib/whatsapp";
+import { formatPhone, messageAvecSite, whatsappLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "./icons";
 
 export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const wa = whatsappLink(dict.whatsapp.message);
+  const wa = whatsappLink(messageAvecSite(dict.whatsapp.message, lang));
   const phone = formatPhone();
   const titre = "font-display text-sm font-semibold tracking-wide text-or";
   const lien = "transition hover:text-or";

@@ -1,3 +1,13 @@
+import { SITE_URL } from "./site";
+
+/**
+ * Message pré-rempli suivi du lien du site : WhatsApp affiche alors l'aperçu
+ * du site (logo, titre, description) au-dessus du message.
+ */
+export function messageAvecSite(message: string, lang: string, page = ""): string {
+  return `${message}\n\n${SITE_URL}/${lang}${page}`;
+}
+
 /** Numéro WhatsApp de l'Institut, au format international sans « + » (ex. 221771234567). */
 export const institutWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
 
