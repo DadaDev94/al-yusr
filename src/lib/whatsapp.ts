@@ -16,3 +16,10 @@ export function normalizePhone(raw: string): string | null {
   const digits = n.slice(1);
   return /^\d{8,15}$/.test(digits) ? n : null;
 }
+
+/** Numéro lisible pour l'affichage : « +221 77 328 01 41 » pour un numéro sénégalais. */
+export function formatPhone(number = institutWhatsApp): string {
+  const d = number.replace(/\D/g, "");
+  if (/^221\d{9}$/.test(d)) return `+221 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}`;
+  return d ? `+${d}` : "";
+}

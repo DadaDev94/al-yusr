@@ -146,7 +146,7 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
                   <span className="font-semibold">{formationsDict.items[f].name}</span>
                   {formationsDict.items[f].note && <span className="text-sm opacity-75"> · {formationsDict.items[f].note}</span>}
                   <span className="block text-sm opacity-75">{formationsDict.items[f].short}</span>
-                  <span className="mt-1 block text-sm font-medium text-or-fonce">
+                  <span className="mt-1 block text-sm font-medium text-or-texte">
                     {t.feeLine
                       .replace("{i}", formatPrix(tarifs[f][zone].inscription, zone, lang))
                       .replace("{m}", formatPrix(tarifs[f][zone].mensualite, zone, lang))}

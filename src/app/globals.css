@@ -8,6 +8,11 @@
   --color-or: #d2b583;          /* Or — la lumière */
   --color-or-fonce: #b8975c;
   --color-creme: #f6f1e5;       /* Crème — fonds */
+  /* Nuances dérivées de la charte (mêmes teintes, plus ou moins soutenues) */
+  --color-vert-fonce: #0f3029;  /* Vert profond assombri — fonds de contraste */
+  --color-or-clair: #efe4cf;    /* Or éclairci — fonds d'accent */
+  --color-or-texte: #7d6030;    /* Or assombri — petits textes dorés sur fond clair (contraste AA) */
+  --color-creme-fonce: #ece4d2; /* Crème soutenu — séparations */
 
   --font-sans: var(--font-body), "Gill Sans", "Gill Sans MT", system-ui, sans-serif;
   --font-display: var(--font-title), "Gilroy", system-ui, sans-serif;
@@ -16,6 +21,25 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* ancres visibles sous l'en-tête fixe */
+}
+
+/* Accessibilité : focus clavier toujours visible, mouvements réduits si demandé */
+:focus-visible {
+  outline: 2px solid var(--color-or-fonce);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -61,4 +85,33 @@ html[lang="ar"] body {
 
 .btn-outline {
   @apply inline-flex items-center justify-center gap-2 rounded-full border border-or px-6 py-3 font-semibold text-or transition hover:bg-or hover:text-vert;
+}
+
+/* Motif géométrique (étoile à huit branches), très discret, pour les fonds */
+.motif-or {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d2b583' stroke-opacity='.1' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.motif-vert {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23153f34' stroke-opacity='.06' stroke-width='1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Arche : forme inspirée de l'architecture islamique, pour les visuels */
+.arche {
+  border-radius: 999px 999px 1.75rem 1.75rem;
+}
+
+/* Petit titre au-dessus des titres de section */
+.surtitre {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-or-texte uppercase;
+}
+html[lang="ar"] .surtitre {
+  @apply tracking-normal text-sm;
+}
+
+/* Carte de base : fond blanc, ombre douce, légère élévation au survol */
+.carte {
+  @apply rounded-2xl border border-vert/8 bg-white shadow-[0_1px_2px_rgb(21_63_52/0.04),0_8px_24px_-12px_rgb(21_63_52/0.18)] transition duration-300;
+}
+.carte-survol {
+  @apply hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgb(21_63_52/0.05),0_18px_40px_-16px_rgb(21_63_52/0.28)];
 }

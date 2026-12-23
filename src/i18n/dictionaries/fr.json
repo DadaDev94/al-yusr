@@ -12,14 +12,26 @@
     "formations": "Formations",
     "inscription": "Je m'inscris",
     "evaluation": "Test de niveau",
-    "language": "Langue"
+    "language": "Langue",
+    "menu": "Ouvrir le menu",
+    "close": "Fermer le menu"
   },
   "hero": {
     "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     "title": "Apprenez le Coran et les sciences islamiques, pas à pas, en petit groupe",
     "subtitle": "Des cohortes de 10 élèves au plus, guidées par des enseignants qualifiés, à des horaires pensés pour vous : le soir et le week-end.",
     "cta": "Je m'inscris",
-    "cta2": "Découvrir les formations"
+    "cta2": "Découvrir les formations",
+    "eyebrow": "Institut islamique en ligne",
+    "chips": [
+      "10 élèves maximum",
+      "Test d'entrée",
+      "Soir et week-end",
+      "100 % en ligne"
+    ],
+    "badgeTitle": "10 élèves",
+    "badgeText": "maximum par cohorte",
+    "live": "Cours en direct avec un enseignant"
   },
   "verse": {
     "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
@@ -112,7 +124,18 @@
       }
     },
     "levels": "Niveaux : grand débutant · intermédiaire · avancé",
-    "admissionRequired": "Sur test d'admission"
+    "admissionRequired": "Sur test d'admission",
+    "eyebrow": "Programmes",
+    "categories": {
+      "coran": "Coran",
+      "langue": "Langue arabe",
+      "sciences": "Sciences islamiques",
+      "groupe": "Offre groupée",
+      "special": "Classe spéciale"
+    },
+    "perMonth": "par mois",
+    "seeAll": "Voir toutes les formations en détail",
+    "trioSaving": "Soit {n} de moins par mois que les trois matières suivies séparément."
   },
   "steps": {
     "title": "Comment rejoindre Al-Yusr ?",
@@ -133,7 +156,8 @@
         "title": "BismiLlah !",
         "text": "Je règle par Wave, Orange Money ou carte, et je commence."
       }
-    ]
+    ],
+    "eyebrow": "Inscription"
   },
   "pricing": {
     "title": "Tarifs & inscriptions",
@@ -146,7 +170,12 @@
     "registration": "Inscription",
     "monthly": "Mensualité",
     "perMonth": "/ mois",
-    "payment": "Paiement par Wave, Orange Money, Free Money ou carte bancaire."
+    "payment": "Paiement par Wave, Orange Money, Free Money ou carte bancaire.",
+    "eyebrow": "Tarifs",
+    "tablist": "Choisir la zone tarifaire",
+    "trioBadge": "Offre groupée",
+    "question": "Une question sur les tarifs ?",
+    "ask": "Écrire sur WhatsApp"
   },
   "slots": {
     "weekend_soir": "Week-end, en soirée",
@@ -266,7 +295,22 @@
     "rights": "Tous droits réservés.",
     "contact": "Contact",
     "legal": "Mentions légales et CGV",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "tagline": "Le Coran et les sciences islamiques, en petits groupes, en ligne.",
+    "navigation": "Navigation",
+    "formations": "Formations",
+    "contactTitle": "Nous contacter",
+    "payment": "Paiement par Wave, Orange Money, Free Money ou carte bancaire."
   },
-  "demo": "Mode démonstration : la base de données n'est pas encore connectée, votre envoi n'a pas été enregistré."
+  "demo": "Mode démonstration : la base de données n'est pas encore connectée, votre envoi n'a pas été enregistré.",
+  "advantages": {
+    "eyebrow": "Notre approche",
+    "title": "Un enseignement sérieux, à taille humaine"
+  },
+  "cta": {
+    "title": "Prêt à commencer, bi-idhniLlah ?",
+    "text": "La pré-inscription est gratuite et sans engagement. Nous vous recontactons sur WhatsApp pour confirmer votre cohorte.",
+    "button": "Je m'inscris",
+    "whatsapp": "Poser une question"
+  }
 }

@@ -74,3 +74,22 @@ export const formatPrix = (amount: number, zone: ZoneTarifaire, locale: string) 
 
 /** Pays proposés dans le formulaire (Sénégal en tête, puis diaspora la plus fréquente). */
 export const countries = ["SN", "FR", "BE", "IT", "ES", "DE", "GB", "US", "CA", "CI", "ML", "GN", "MR", "GM", "MA", "OTHER"] as const;
+
+/** Catégorie affichée sur la carte de chaque formation. */
+export type CategorieId = "coran" | "langue" | "sciences" | "groupe" | "special";
+export const categorie: Record<FormationId, CategorieId> = {
+  lecture_coranique: "coran",
+  coran_tajwid: "coran",
+  langue_arabe: "langue",
+  fiqh: "sciences",
+  sira: "sciences",
+  sciences_coran: "sciences",
+  hadith: "sciences",
+  aqida: "sciences",
+  trio: "groupe",
+  soufisme: "special",
+};
+
+/** Économie mensuelle du Trio par rapport à ses trois matières suivies séparément. */
+export const economieTrio = (zone: ZoneTarifaire) =>
+  trioModules.reduce((sum, m) => sum + tarifs[m][zone].mensualite, 0) - tarifs.trio[zone].mensualite;

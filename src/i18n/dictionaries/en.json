@@ -12,14 +12,26 @@
     "formations": "Courses",
     "inscription": "Enrol",
     "evaluation": "Placement test",
-    "language": "Language"
+    "language": "Language",
+    "menu": "Open menu",
+    "close": "Close menu"
   },
   "hero": {
     "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     "title": "Learn the Qur'an and Islamic sciences, step by step, in a small group",
     "subtitle": "Cohorts of no more than 10 students, guided by qualified teachers, at times designed for you: evenings and weekends.",
     "cta": "Enrol",
-    "cta2": "Explore our courses"
+    "cta2": "Explore our courses",
+    "eyebrow": "Online Islamic institute",
+    "chips": [
+      "10 students max",
+      "Placement test",
+      "Evenings & weekends",
+      "100% online"
+    ],
+    "badgeTitle": "10 students",
+    "badgeText": "maximum per cohort",
+    "live": "Live classes with a teacher"
   },
   "verse": {
     "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
@@ -112,7 +124,18 @@
       }
     },
     "levels": "Levels: complete beginner · intermediate · advanced",
-    "admissionRequired": "Admission test"
+    "admissionRequired": "Admission test",
+    "eyebrow": "Programmes",
+    "categories": {
+      "coran": "Qur'an",
+      "langue": "Arabic language",
+      "sciences": "Islamic sciences",
+      "groupe": "Bundle",
+      "special": "Special class"
+    },
+    "perMonth": "per month",
+    "seeAll": "See all courses in detail",
+    "trioSaving": "That is {n} less per month than taking the three subjects separately."
   },
   "steps": {
     "title": "How to join Al-Yusr",
@@ -133,7 +156,8 @@
         "title": "BismiLlah!",
         "text": "Pay by Wave, Orange Money or card, and begin."
       }
-    ]
+    ],
+    "eyebrow": "Registration"
   },
   "pricing": {
     "title": "Fees & registration",
@@ -146,7 +170,12 @@
     "registration": "Registration",
     "monthly": "Monthly",
     "perMonth": "/ month",
-    "payment": "Pay by Wave, Orange Money, Free Money or bank card."
+    "payment": "Pay by Wave, Orange Money, Free Money or bank card.",
+    "eyebrow": "Fees",
+    "tablist": "Choose your rate",
+    "trioBadge": "Bundle",
+    "question": "A question about fees?",
+    "ask": "Message us on WhatsApp"
   },
   "slots": {
     "weekend_soir": "Weekend evenings",
@@ -266,7 +295,22 @@
     "rights": "All rights reserved.",
     "contact": "Contact",
     "legal": "Legal notice & terms",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "tagline": "The Qur'an and Islamic sciences, in small groups, online.",
+    "navigation": "Navigation",
+    "formations": "Courses",
+    "contactTitle": "Contact us",
+    "payment": "Pay by Wave, Orange Money, Free Money or bank card."
   },
-  "demo": "Demo mode: the database is not connected yet, so your submission was not saved."
+  "demo": "Demo mode: the database is not connected yet, so your submission was not saved.",
+  "advantages": {
+    "eyebrow": "Our approach",
+    "title": "Serious teaching, on a human scale"
+  },
+  "cta": {
+    "title": "Ready to start, bi-idhniLlah?",
+    "text": "Pre-registration is free and without commitment. We will contact you on WhatsApp to confirm your cohort.",
+    "button": "Register",
+    "whatsapp": "Ask a question"
+  }
 }
