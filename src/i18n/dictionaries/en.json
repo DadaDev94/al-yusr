@@ -14,7 +14,8 @@
     "evaluation": "Placement test",
     "language": "Language",
     "menu": "Open menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "espace": "Student space"
   },
   "hero": {
     "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
@@ -314,5 +315,48 @@
     "text": "Pre-registration is free and without commitment. We will contact you on WhatsApp to confirm your cohort.",
     "button": "Register",
     "whatsapp": "Ask a question"
+  },
+  "espace": {
+    "metaTitle": "My student space",
+    "title": "My space",
+    "greeting": "Assalamu alaykum {prenom}",
+    "intro": "Find your cohort, the class link, your progress, attendance and homework here.",
+    "noAccessTitle": "Your student space",
+    "noAccessText": "Your space opens with the personal link the Institute sends you on WhatsApp when you join a cohort. Simply open that link on your phone or computer.",
+    "invalidLink": "This link is no longer valid: a new one may have been sent to you. Message us on WhatsApp to receive one.",
+    "lostLink": "Lost your link? Message us on WhatsApp",
+    "lostLinkMessage": "Assalamu alaykum, I would like to receive the link to my Al-Yusr student space again.",
+    "noCohort": "You are not in a cohort yet. We will contact you on WhatsApp as soon as it is formed, in shā’ Allah.",
+    "join": "Join the class",
+    "meetSoon": "The class link will be added here before the first session.",
+    "schedule": "Schedule",
+    "teacher": "Teacher",
+    "start": "Start",
+    "status": {
+      "en_constitution": "Being formed",
+      "ouverte": "In progress",
+      "complete": "In progress",
+      "terminee": "Completed",
+      "annulee": "Cancelled"
+    },
+    "feedback": "Your teacher’s feedback",
+    "progress": "Programme progress",
+    "stepsDone": "{n} of {total} steps reached",
+    "noSteps": "Your teacher will add the programme steps here.",
+    "attendance": "Attendance",
+    "attendanceRate": "Attendance: {p}%",
+    "noSessions": "No sessions recorded yet.",
+    "presence": {
+      "present": "Present",
+      "absent": "Absent",
+      "excuse": "Excused"
+    },
+    "homework": "Homework",
+    "dueOn": "Due {date}",
+    "resources": "Resources",
+    "open": "Open",
+    "nothing": "Nothing yet.",
+    "leave": "Sign out on this device",
+    "private": "This link is personal: do not share it."
   }
 }

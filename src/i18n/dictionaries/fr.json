@@ -14,7 +14,8 @@
     "evaluation": "Test de niveau",
     "language": "Langue",
     "menu": "Ouvrir le menu",
-    "close": "Fermer le menu"
+    "close": "Fermer le menu",
+    "espace": "Espace élève"
   },
   "hero": {
     "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
@@ -314,5 +315,48 @@
     "text": "La pré-inscription est gratuite et sans engagement. Nous vous recontactons sur WhatsApp pour confirmer votre cohorte.",
     "button": "Je m'inscris",
     "whatsapp": "Poser une question"
+  },
+  "espace": {
+    "metaTitle": "Mon espace élève",
+    "title": "Mon espace",
+    "greeting": "Assalamu alaykum {prenom}",
+    "intro": "Retrouvez ici votre cohorte, le lien du cours, votre progression, vos présences et vos devoirs.",
+    "noAccessTitle": "Votre espace élève",
+    "noAccessText": "Votre espace s’ouvre avec le lien personnel que l’Institut vous envoie sur WhatsApp lorsque vous rejoignez une cohorte. Ouvrez simplement ce lien depuis votre téléphone ou votre ordinateur.",
+    "invalidLink": "Ce lien n’est plus valable : un nouveau lien vous a peut-être été envoyé. Écrivez-nous sur WhatsApp pour en recevoir un.",
+    "lostLink": "Lien perdu ? Écrivez-nous sur WhatsApp",
+    "lostLinkMessage": "Assalamu alaykum, je souhaite recevoir à nouveau le lien de mon espace élève Al-Yusr.",
+    "noCohort": "Vous n’êtes pas encore dans une cohorte. Nous vous contactons sur WhatsApp dès qu’elle est constituée, in shā’ Allah.",
+    "join": "Rejoindre le cours",
+    "meetSoon": "Le lien du cours sera ajouté ici avant la première séance.",
+    "schedule": "Horaire",
+    "teacher": "Enseignant",
+    "start": "Début",
+    "status": {
+      "en_constitution": "En constitution",
+      "ouverte": "En cours",
+      "complete": "En cours",
+      "terminee": "Terminée",
+      "annulee": "Annulée"
+    },
+    "feedback": "Appréciation de votre enseignant",
+    "progress": "Progression du programme",
+    "stepsDone": "{n} étape(s) atteinte(s) sur {total}",
+    "noSteps": "Les étapes du programme seront ajoutées ici par votre enseignant.",
+    "attendance": "Présences",
+    "attendanceRate": "Assiduité : {p} %",
+    "noSessions": "Aucune séance enregistrée pour l’instant.",
+    "presence": {
+      "present": "Présent(e)",
+      "absent": "Absent(e)",
+      "excuse": "Excusé(e)"
+    },
+    "homework": "Devoirs",
+    "dueOn": "À rendre le {date}",
+    "resources": "Ressources",
+    "open": "Ouvrir",
+    "nothing": "Rien pour l’instant.",
+    "leave": "Se déconnecter de cet appareil",
+    "private": "Ce lien est personnel : ne le partagez pas."
   }
 }

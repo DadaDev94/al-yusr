@@ -28,6 +28,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <li><Link href={`/${lang}/evaluation`} className={lien}>{dict.nav.evaluation}</Link></li>
             <li><Link href={`/${lang}/inscription`} className={lien}>{dict.nav.inscription}</Link></li>
             <li><Link href={`/${lang}#tarifs`} className={lien}>{dict.pricing.title}</Link></li>
+            <li><Link href={`/${lang}/espace`} className={lien}>{dict.nav.espace}</Link></li>
           </ul>
         </nav>
 

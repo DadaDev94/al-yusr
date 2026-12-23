@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { hasLocale } from "@/i18n/config";
@@ -196,6 +197,9 @@ async function Dashboard({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold text-vert">{c.nom}</h3>
+            <Link href={`/${lang}/admin/cohorte?id=${c.id}`} className="text-sm font-semibold text-vert underline-offset-4 hover:underline">
+              Suivi de la cohorte : Meet, accès élèves, présences, devoirs →
+            </Link>
             <p className="text-sm opacity-80">
               {nomFormation(c.formation)}
               {c.niveau && <> · {niveauCohorteLabel[c.niveau as keyof typeof niveauCohorteLabel] ?? c.niveau}</>}
