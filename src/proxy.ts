@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, type Locale } from "@/i18n/config";
+import { isAdminAuthorization } from "@/lib/admin-auth";
 
 function preferredLocale(request: NextRequest): Locale {
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
@@ -34,15 +35,9 @@ export function proxy(request: NextRequest) {
   }
 
   // Back-office : protection simple en attendant l'authentification Supabase (phase 2).
-  if (pathname.split("/")[2] === "admin") {
-    const user = process.env.ADMIN_USER;
-    const pass = process.env.ADMIN_PASSWORD;
-    if (!user || !pass) return unauthorized();
-    const auth = request.headers.get("authorization") ?? "";
-    const [scheme, encoded] = auth.split(" ");
-    if (scheme !== "Basic" || !encoded) return unauthorized();
-    const [u, ...rest] = atob(encoded).split(":");
-    if (u !== user || rest.join(":") !== pass) return unauthorized();
+  // Les actions serveur du back-office revérifient elles-mêmes l'accès (voir admin/actions.ts).
+  if (pathname.split("/")[2] === "admin" && !isAdminAuthorization(request.headers.get("authorization"))) {
+    return unauthorized();
   }
 
   return NextResponse.next();
