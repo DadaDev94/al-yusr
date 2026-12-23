@@ -56,45 +56,6 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
 
   return (
     <div className="space-y-6">
-      {/* Offre groupée mise en avant */}
-      <article className="motif-or relative overflow-hidden rounded-3xl bg-vert p-6 text-creme shadow-xl md:p-10">
-        <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-or px-3 py-1 text-xs font-bold text-vert">
-              <span className="losange text-[0.45rem]" />
-              {fd.categories.groupe}
-            </span>
-            <h3 className="mt-4 font-display text-3xl font-bold text-or md:text-4xl">{trio.name}</h3>
-            <p className="mt-1 text-sm text-creme/75">{trio.note}</p>
-            <p className="mt-4 text-lg">{trio.short}</p>
-            {detailed && <p className="mt-3 text-sm text-creme/80">{trio.forYou}</p>}
-            <p className="mt-4 text-sm text-or">{economie}</p>
-          </div>
-          <div className="rounded-2xl border border-creme/15 bg-vert-fonce/60 p-5 md:p-6">
-            <ul className="space-y-3">
-              {trioModules.map((m) => (
-                <li key={m} className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-or/20 text-or">
-                    <IconCheck className="h-4 w-4" />
-                  </span>
-                  <span className="font-medium">{fd.items[m].name}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 border-t border-creme/15 pt-4 text-sm text-creme/75">
-              <span className="block font-display text-xl font-bold text-or">
-                <Mensualites id="trio" lang={lang} />
-              </span>
-              {fd.perMonth}
-            </p>
-            <Link href={`/${lang}/inscription?formation=trio`} className="btn-gold mt-5 w-full">
-              {dict.nav.inscription}
-              <IconFleche className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </article>
-
       {/* Les neuf autres formations : même structure pour toutes les cartes */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {autres.map((id) => {
@@ -139,6 +100,45 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
           );
         })}
       </div>
+
+      {/* Offre groupée, présentée après toutes les formations */}
+      <article className="motif-or relative overflow-hidden rounded-3xl bg-vert p-6 text-creme shadow-xl md:p-10">
+        <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-or px-3 py-1 text-xs font-bold text-vert">
+              <span className="losange text-[0.45rem]" />
+              {fd.categories.groupe}
+            </span>
+            <h3 className="mt-4 font-display text-3xl font-bold text-or md:text-4xl">{trio.name}</h3>
+            <p className="mt-1 text-sm text-creme/75">{trio.note}</p>
+            <p className="mt-4 text-lg">{trio.short}</p>
+            {detailed && <p className="mt-3 text-sm text-creme/80">{trio.forYou}</p>}
+            <p className="mt-4 text-sm text-or">{economie}</p>
+          </div>
+          <div className="rounded-2xl border border-creme/15 bg-vert-fonce/60 p-5 md:p-6">
+            <ul className="space-y-3">
+              {trioModules.map((m) => (
+                <li key={m} className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-or/20 text-or">
+                    <IconCheck className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium">{fd.items[m].name}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-t border-creme/15 pt-4 text-sm text-creme/75">
+              <span className="block font-display text-xl font-bold text-or">
+                <Mensualites id="trio" lang={lang} />
+              </span>
+              {fd.perMonth}
+            </p>
+            <Link href={`/${lang}/inscription?formation=trio`} className="btn-gold mt-5 w-full">
+              {dict.nav.inscription}
+              <IconFleche className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </article>
     </div>
   );
 }

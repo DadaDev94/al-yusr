@@ -65,7 +65,7 @@
       "lecture_coranique": {
         "name": "Lecture coranique",
         "note": "grands débutants",
-        "short": "Apprendre à lire le Coran à partir de zéro : les lettres, les voyelles, puis la lecture fluide.",
+        "short": "Apprendre à lire et à écrire l’arabe, et apprendre à lire le Coran depuis zéro : des lettres aux voyelles.",
         "forYou": "Vous ne savez pas encore lire l'arabe, ou vous lisez très lentement."
       },
       "langue_arabe": {
@@ -101,7 +101,7 @@
       "hadith": {
         "name": "Hadith",
         "note": "",
-        "short": "L'étude de hadiths du Prophète ﷺ et de leurs enseignements pour la vie quotidienne.",
+        "short": "Étudier la science des hadiths du Prophète ﷺ et découvrir leurs enseignements pour la vie quotidienne.",
         "forYou": "Vous souhaitez connaître la parole du Prophète ﷺ et la mettre en pratique."
       },
       "aqida": {
