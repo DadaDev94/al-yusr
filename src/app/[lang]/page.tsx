@@ -28,7 +28,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="mx-auto w-64 rounded-[2.5rem] border-4 border-or/40 bg-creme px-8 py-10 shadow-2xl md:w-80">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-full.svg" alt={dict.meta.title} className="w-full" />
+            <img src="/brand/logo-officiel.png" alt={dict.meta.title} className="w-full" />
           </div>
         </div>
       </section>
