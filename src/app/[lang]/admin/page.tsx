@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { connection } from "next/server";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import {
@@ -25,6 +24,7 @@ import {
 import { EVALUATIONS_BUCKET, supabaseAdmin } from "@/lib/supabase";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ActionForm } from "./ActionForm";
+import { AdminBar, exigerMembre } from "./AdminBar";
 import { addMembre, createCohorte, removeMembre, updateCandidature, updateCohorte } from "./actions";
 
 export const metadata: Metadata = { title: "Back-office", robots: { index: false } };
@@ -46,6 +46,8 @@ type Candidature = {
   message: string | null;
   statut: StatutCandidature;
   notes_internes: string | null;
+  maj_par: string | null;
+  maj_le: string | null;
   evaluations: { audio_path: string | null; qcm_score: number | null; qcm_total: number | null; sans_lecture: boolean }[];
   cohorte_membres: { cohorte_id: string }[];
 };
@@ -72,11 +74,6 @@ export default async function AdminPage({ params, searchParams }: PageProps<"/[l
   const dict = await getDictionary(lang);
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold text-vert">Back-office · Constitution des cohortes</h1>
-      <p className="mt-2 text-sm">
-        Règle d&apos;ouverture : moins de {COHORTE_SEUIL_OUVERTURE} confirmés → attente ou regroupement ·
-        {" "}{COHORTE_SEUIL_OUVERTURE} à {COHORTE_CAPACITE_MAX} → ouverture · plus de {COHORTE_CAPACITE_MAX} → nouvelle cohorte.
-      </p>
       <Suspense fallback={<p className="mt-8">Chargement…</p>}>
         <Dashboard dict={dict} lang={lang} searchParams={searchParams} />
       </Suspense>
@@ -120,7 +117,7 @@ async function Dashboard({
   lang: string;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await connection(); // toujours lu à la requête, jamais figé au build
+  const membre = await exigerMembre(lang, "tableau"); // session lue à chaque requête
   const sp = await searchParams;
   const filtres: Filtres = {
     statut: typeof sp.statut === "string" ? sp.statut : undefined,
@@ -141,7 +138,7 @@ async function Dashboard({
     db
       .from("candidatures")
       .select(
-        "id, created_at, prenom, nom, genre, whatsapp, email, pays, ville, zone_tarifaire, formations, creneaux, niveau_declare, message, statut, notes_internes, evaluations(audio_path, qcm_score, qcm_total, sans_lecture), cohorte_membres(cohorte_id)",
+        "id, created_at, prenom, nom, genre, whatsapp, email, pays, ville, zone_tarifaire, formations, creneaux, niveau_declare, message, statut, notes_internes, maj_par, maj_le, evaluations(audio_path, qcm_score, qcm_total, sans_lecture), cohorte_membres(cohorte_id)",
       )
       .order("created_at", { ascending: false }),
     db
@@ -293,6 +290,12 @@ async function Dashboard({
 
   return (
     <>
+      <AdminBar lang={lang} membre={membre} page="tableau" />
+      <h1 className="font-display text-3xl font-bold text-vert">Constitution des cohortes</h1>
+      <p className="mt-2 text-sm">
+        Règle d&apos;ouverture : moins de {COHORTE_SEUIL_OUVERTURE} confirmés → attente ou regroupement ·
+        {" "}{COHORTE_SEUIL_OUVERTURE} à {COHORTE_CAPACITE_MAX} → ouverture · plus de {COHORTE_CAPACITE_MAX} → nouvelle cohorte.
+      </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-4">
         {kpi.map((k) => (
           <div key={k.label} className="rounded-2xl bg-white p-5 shadow-sm">
@@ -492,6 +495,12 @@ async function Dashboard({
                         className={field}
                       />
                     </ActionForm>
+                    {r.maj_par && (
+                      <p className="mt-1 text-xs text-vert-texte/60">
+                        Modifié par {r.maj_par}
+                        {r.maj_le && <> le {new Date(r.maj_le).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}</>}
+                      </p>
+                    )}
                   </td>
                 </tr>
               );

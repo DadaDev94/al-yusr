@@ -39,3 +39,6 @@ export const niveauCohorteLabel: Record<(typeof niveauxCohorte)[number], string>
 
 /** Résultat renvoyé par les actions du back-office au formulaire qui les appelle. */
 export type ActionResult = { ok: boolean; message: string } | null;
+
+/** Longueur minimale des mots de passe choisis par les membres. */
+export const MDP_MIN = 10;
