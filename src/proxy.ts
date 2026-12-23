@@ -69,6 +69,14 @@ export async function proxy(request: NextRequest) {
 
   if (pathname.split("/")[2] === "admin") return protegerBackOffice(request, first);
 
+  // Espace élève : pages personnelles, jamais mises en cache par un CDN.
+  if (pathname.split("/")[2] === "espace") {
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+    return response;
+  }
+
   return NextResponse.next();
 }
 

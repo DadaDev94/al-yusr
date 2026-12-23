@@ -13,14 +13,15 @@ type Props = {
 };
 
 /** Mot de passe provisoire : bien visible, avec un bouton pour le copier. */
-function Secret({ message, secret }: { message: string; secret: string }) {
+function Secret({ message, secret, partage }: { message: string; secret: string; partage?: string }) {
+  const estLien = secret.startsWith("http");
   const [copie, setCopie] = useState(false);
   return (
     <div role="status" className="mt-4 basis-full rounded-xl border-2 border-or bg-or-clair p-4 text-sm text-vert-texte sm:col-span-full">
       <p>{message}</p>
       <p className="mt-3 flex flex-wrap items-center gap-3">
-        <span className="text-xs">Mot de passe provisoire :</span>
-        <code dir="ltr" className="select-all rounded-lg bg-white px-3 py-1.5 font-mono text-lg font-bold tracking-wider text-vert">{secret}</code>
+        <span className="text-xs">{estLien ? "Lien personnel :" : "Mot de passe provisoire :"}</span>
+        <code dir="ltr" className={`select-all rounded-lg bg-white px-3 py-1.5 font-mono font-bold text-vert ${estLien ? "break-all text-xs" : "text-lg tracking-wider"}`}>{secret}</code>
         <button
           type="button"
           onClick={() => navigator.clipboard?.writeText(secret).then(() => setCopie(true))}
@@ -28,6 +29,16 @@ function Secret({ message, secret }: { message: string; secret: string }) {
         >
           {copie ? "Copié ✓" : "Copier"}
         </button>
+        {partage && (
+          <a
+            href={partage}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#25D366] px-3 py-1 text-xs font-semibold text-white hover:opacity-90"
+          >
+            Envoyer sur WhatsApp
+          </a>
+        )}
       </p>
     </div>
   );
@@ -55,7 +66,7 @@ export function ActionForm({ action, children, submit, className = "", buttonCla
           </span>
         )}
       </span>
-      {state?.secret && !pending && <Secret message={state.message} secret={state.secret} />}
+      {state?.secret && !pending && <Secret message={state.message} secret={state.secret} partage={state.partage} />}
     </form>
   );
 }
