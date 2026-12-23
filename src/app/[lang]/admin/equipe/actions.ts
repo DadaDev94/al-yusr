@@ -57,7 +57,8 @@ export async function creerMembre(_prev: ActionResult, fd: FormData): Promise<Ac
   refresh();
   return {
     ok: true,
-    message: `Compte créé pour ${nom}. Mot de passe provisoire : ${password} — transmettez-le-lui directement (il ne sera plus affiché). Il devra le changer à sa première connexion.`,
+    message: `Compte créé pour ${nom} (${email}). Transmettez-lui ce mot de passe provisoire, par exemple sur WhatsApp : il ne sera plus affiché. Il devra le changer à sa première connexion.`,
+    secret: password,
   };
 }
 
@@ -96,5 +97,5 @@ export async function reinitialiserMotDePasse(_prev: ActionResult, fd: FormData)
   }
   await db().from("equipe").update({ doit_changer_mdp: true }).eq("user_id", id);
   refresh();
-  return { ok: true, message: `Nouveau mot de passe provisoire : ${password} — à transmettre directement, il ne sera plus affiché.` };
+  return { ok: true, message: "Nouveau mot de passe provisoire, à transmettre directement : il ne sera plus affiché.", secret: password };
 }
