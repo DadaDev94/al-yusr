@@ -1,7 +1,6 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { headers } from "next/headers";
 import { COHORTE_CAPACITE_MAX, creneaux } from "@/lib/catalog";
 import {
   formationsCohorte,
@@ -10,17 +9,15 @@ import {
   statutsCohorte,
   type ActionResult,
 } from "@/lib/admin";
-import { isAdminAuthorization } from "@/lib/admin-auth";
+import { requireMembre, type Membre } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
 
-// Chaque action peut être appelée par une requête POST directe : l'accès est revérifié ici.
-async function db() {
-  if (!isAdminAuthorization((await headers()).get("authorization"))) {
-    throw new Error("Accès refusé");
-  }
+// Chaque action peut être appelée par une requête POST directe : le compte est revérifié ici.
+async function db(): Promise<[NonNullable<ReturnType<typeof supabaseAdmin>>, Membre]> {
+  const membre = await requireMembre();
   const client = supabaseAdmin();
   if (!client) throw new Error("Base de données non connectée");
-  return client;
+  return [client, membre];
 }
 
 const text = (fd: FormData, key: string, max = 200) => String(fd.get(key) ?? "").trim().slice(0, max);
@@ -43,18 +40,21 @@ function done(error: { message: string } | null, okMessage: string): ActionResul
 
 /** Statut et notes internes d'un candidat. */
 export async function updateCandidature(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
-  const client = await db();
+  const [client, membre] = await db();
   const id = uuid(fd, "id");
   const statut = oneOf(text(fd, "statut", 20), statutsCandidature);
   if (!id || !statut) return { ok: false, message: "Données invalides." };
   const notes = text(fd, "notes_internes", 2000) || null;
-  const { error } = await client.from("candidatures").update({ statut, notes_internes: notes }).eq("id", id);
+  const { error } = await client
+    .from("candidatures")
+    .update({ statut, notes_internes: notes, maj_par: membre.nom, maj_le: new Date().toISOString() })
+    .eq("id", id);
   return done(error, "Enregistré.");
 }
 
 /** Nouvelle cohorte, en constitution. */
 export async function createCohorte(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
-  const client = await db();
+  const [client] = await db();
   const formation = oneOf(text(fd, "formation", 30), formationsCohorte);
   const creneau = oneOf(text(fd, "creneau", 30), creneaux);
   const nom = text(fd, "nom", 120);
@@ -75,7 +75,7 @@ export async function createCohorte(_prev: ActionResult, fd: FormData): Promise<
 
 /** Statut, horaire, enseignant et date de début d'une cohorte. */
 export async function updateCohorte(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
-  const client = await db();
+  const [client] = await db();
   const id = uuid(fd, "id");
   const statut = oneOf(text(fd, "statut", 20), statutsCohorte);
   if (!id || !statut) return { ok: false, message: "Données invalides." };
@@ -93,7 +93,7 @@ export async function updateCohorte(_prev: ActionResult, fd: FormData): Promise<
 
 /** Place un candidat dans une cohorte (plafond de capacité garanti par la base). */
 export async function addMembre(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
-  const client = await db();
+  const [client] = await db();
   const cohorte_id = uuid(fd, "cohorte_id");
   const candidature_id = uuid(fd, "candidature_id");
   if (!cohorte_id || !candidature_id) return { ok: false, message: "Choisissez un candidat." };
@@ -104,7 +104,7 @@ export async function addMembre(_prev: ActionResult, fd: FormData): Promise<Acti
 
 /** Retire un candidat d'une cohorte. */
 export async function removeMembre(_prev: ActionResult, fd: FormData): Promise<ActionResult> {
-  const client = await db();
+  const [client] = await db();
   const cohorte_id = uuid(fd, "cohorte_id");
   const candidature_id = uuid(fd, "candidature_id");
   if (!cohorte_id || !candidature_id) return { ok: false, message: "Données invalides." };

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, type Locale } from "@/i18n/config";
-import { isAdminAuthorization } from "@/lib/admin-auth";
+import { createServerClient } from "@supabase/ssr";
 
 function preferredLocale(request: NextRequest): Locale {
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
@@ -18,14 +18,47 @@ function preferredLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-function unauthorized() {
-  return new NextResponse("Authentification requise", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Al-Yusr admin"' },
-  });
+/**
+ * Back-office : rafraîchit la session Supabase (cookies) et renvoie vers la page de connexion
+ * toute personne non connectée. Les pages et actions revérifient le compte (actif, rôle) côté serveur.
+ */
+async function protegerBackOffice(request: NextRequest, lang: string) {
+  let response = NextResponse.next({ request });
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  const connexion = `/${lang}/admin/connexion`;
+  const surConnexion = request.nextUrl.pathname === connexion;
+
+  let connecte = false;
+  if (url && key) {
+    const supabase = createServerClient(url, key, {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (list, headers) => {
+          list.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          Object.entries(headers).forEach(([k, v]) => response.headers.set(k, v));
+        },
+      },
+    });
+    const { data } = await supabase.auth.getUser();
+    connecte = !!data.user;
+  }
+
+  if (!connecte && !surConnexion) {
+    const target = request.nextUrl.clone();
+    target.pathname = connexion;
+    target.search = "";
+    if (request.method === "GET") target.searchParams.set("suite", request.nextUrl.pathname + request.nextUrl.search);
+    return NextResponse.redirect(target);
+  }
+  // Pages de session : jamais mises en cache par un CDN.
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
 
@@ -34,11 +67,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(request.nextUrl);
   }
 
-  // Back-office : protection simple en attendant l'authentification Supabase (phase 2).
-  // Les actions serveur du back-office revérifient elles-mêmes l'accès (voir admin/actions.ts).
-  if (pathname.split("/")[2] === "admin" && !isAdminAuthorization(request.headers.get("authorization"))) {
-    return unauthorized();
-  }
+  if (pathname.split("/")[2] === "admin") return protegerBackOffice(request, first);
 
   return NextResponse.next();
 }
