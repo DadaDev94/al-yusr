@@ -50,8 +50,8 @@ async function Equipe({ lang }: { lang: string }) {
         <strong>Membre</strong> : suit les candidats et les cohortes. Un compte désactivé perd l&apos;accès immédiatement.
       </p>
 
-      <details className="mt-6 rounded-2xl border border-or/40 bg-creme p-5" open={membres.length < 2}>
-        <summary className="cursor-pointer font-semibold text-vert">+ Ajouter une personne</summary>
+      <section className="mt-6 rounded-2xl border border-or/40 bg-creme p-5">
+        <h2 className="font-semibold text-vert">Ajouter une personne</h2>
         <ActionForm action={creerMembre} submit="Créer le compte" className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
           <label className="text-xs">
             Nom affiché *
@@ -73,7 +73,7 @@ async function Equipe({ lang }: { lang: string }) {
           Un mot de passe provisoire s&apos;affiche une seule fois après la création : transmettez-le à la personne (par exemple sur WhatsApp).
           Elle devra le remplacer à sa première connexion.
         </p>
-      </details>
+      </section>
 
       {error && <p className="mt-6 text-red-700">Erreur : {error.message}</p>}
 
