@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Institut Islamique Al-Yusr",
-    "description": "Coran, Tajwid, Fiqh, Sīra, Sciences du Coran et Lecture arabe en ligne, en petites cohortes encadrées."
+    "description": "Lecture coranique, langue arabe, Coran & Tajwid, Fiqh, Sīra, Sciences du Coran, Hadith, ʿAqīda et Soufisme en ligne, en petites cohortes encadrées."
   },
   "brand": {
     "arabic": "معهد الإسلامي اليسر",
@@ -45,33 +45,74 @@
   ],
   "formations": {
     "title": "Nos formations",
-    "subtitle": "Trois parcours pour commencer, ouverts dès que la cohorte réunit au moins 7 élèves confirmés.",
+    "subtitle": "Dix formations en ligne, en direct avec un enseignant. Chaque cohorte ouvre dès qu'elle réunit au moins 7 élèves confirmés.",
     "forYou": "Ce parcours est fait pour vous si…",
     "evaluationRequired": "Test de niveau à l'entrée",
-    "chooseModules": "En bloc ou matière par matière",
+    "chooseModules": "Chaque matière peut aussi être suivie seule.",
     "items": {
-      "trio": {
-        "name": "Le Trio : Fiqh · Sīra · Sciences du Coran",
-        "short": "Les trois piliers pour comprendre et pratiquer sa religion.",
-        "forYou": "Vous souhaitez une formation complète et structurée, et comprendre votre pratique, la vie du Prophète ﷺ et le Livre d'Allah.",
-        "modules": {
-          "fiqh": "Fiqh al-ʿIbādāt : la jurisprudence des actes d'adoration",
-          "sira": "Sīra an-Nabawiyya : la biographie du Prophète ﷺ",
-          "sciences_coran": "Sciences du Coran : révélation, compilation, exégèse"
-        }
+      "lecture_coranique": {
+        "name": "Lecture coranique",
+        "note": "grands débutants",
+        "short": "Apprendre à lire le Coran à partir de zéro : les lettres, les voyelles, puis la lecture fluide.",
+        "forYou": "Vous ne savez pas encore lire l'arabe, ou vous lisez très lentement."
+      },
+      "langue_arabe": {
+        "name": "Langue arabe",
+        "note": "",
+        "short": "Comprendre et s'exprimer en arabe : vocabulaire, grammaire et expression.",
+        "forYou": "Vous savez lire l'arabe et souhaitez comprendre la langue du Coran."
       },
       "coran_tajwid": {
-        "name": "Coran & Tajwid",
-        "short": "Lire le Coran correctement avec les règles du Tajwid.",
-        "forYou": "Vous lisez avec difficulté, vous voulez corriger votre récitation ou approfondir les règles du Tajwid."
+        "name": "Coran & Tajwīd",
+        "note": "",
+        "short": "Lire le Coran correctement avec les règles du Tajwīd.",
+        "forYou": "Vous lisez avec difficulté, vous voulez corriger votre récitation ou approfondir les règles du Tajwīd."
       },
-      "lecture_arabe": {
-        "name": "Lecture arabe",
-        "short": "Apprendre à lire et écrire l'arabe, du premier alphabet à la lecture fluide.",
-        "forYou": "Vous partez de zéro ou vous souhaitez gagner en fluidité de lecture."
+      "fiqh": {
+        "name": "Fiqh",
+        "note": "",
+        "short": "La jurisprudence des actes d'adoration : purification, prière, jeûne, zakât.",
+        "forYou": "Vous voulez accomplir vos actes d'adoration avec connaissance et assurance."
+      },
+      "sira": {
+        "name": "Sīra an-Nabawiyya",
+        "note": "biographie du Prophète ﷺ",
+        "short": "La vie du Prophète ﷺ, de sa naissance à sa disparition, et les leçons à en tirer.",
+        "forYou": "Vous souhaitez mieux connaître le Prophète ﷺ et prendre exemple sur lui."
+      },
+      "sciences_coran": {
+        "name": "Sciences du Coran",
+        "note": "",
+        "short": "La révélation, la compilation et l'exégèse du Livre d'Allah.",
+        "forYou": "Vous voulez comprendre comment le Coran a été révélé, transmis et expliqué."
+      },
+      "hadith": {
+        "name": "Hadith",
+        "note": "",
+        "short": "L'étude de hadiths du Prophète ﷺ et de leurs enseignements pour la vie quotidienne.",
+        "forYou": "Vous souhaitez connaître la parole du Prophète ﷺ et la mettre en pratique."
+      },
+      "aqida": {
+        "name": "ʿAqīda",
+        "note": "théologie islamique",
+        "short": "Les fondements de la croyance musulmane, expliqués avec clarté.",
+        "forYou": "Vous voulez affermir votre foi sur des bases solides."
+      },
+      "trio": {
+        "name": "Trio",
+        "note": "Fiqh + Sīra + Sciences du Coran",
+        "short": "Les trois matières réunies, à un tarif avantageux.",
+        "forYou": "Vous souhaitez une formation complète et structurée : votre pratique, la vie du Prophète ﷺ et le Livre d'Allah."
+      },
+      "soufisme": {
+        "name": "Soufisme",
+        "note": "classe spéciale, sur test d'admission",
+        "short": "La purification de l'âme (tazkiya) et le bon comportement.",
+        "forYou": "Vous avez déjà des bases solides et souhaitez travailler la spiritualité et le comportement."
       }
     },
-    "levels": "Niveaux : grand débutant · intermédiaire · avancé"
+    "levels": "Niveaux : grand débutant · intermédiaire · avancé",
+    "admissionRequired": "Sur test d'admission"
   },
   "steps": {
     "title": "Comment rejoindre Al-Yusr ?",
@@ -95,13 +136,16 @@
     ]
   },
   "pricing": {
-    "title": "Tarifs",
-    "subtitle": "Tarifs mensuels en FCFA. Un tarif spécifique s'applique aux élèves résidant hors du Sénégal.",
-    "national": "Résidents au Sénégal",
-    "diaspora": "Diaspora (hors Sénégal)",
-    "registration": "Frais d'inscription",
+    "title": "Tarifs & inscriptions",
+    "subtitle": "Des frais d'inscription, puis une mensualité payable chaque mois.",
+    "national": "Sénégal",
+    "nationalNote": "Tarifs réservés aux résidents du Sénégal · montants en FCFA",
+    "diaspora": "International",
+    "diasporaNote": "Tarifs pour les résidents hors Sénégal · montants en euros",
+    "formation": "Formation",
+    "registration": "Inscription",
+    "monthly": "Mensualité",
     "perMonth": "/ mois",
-    "soon": "Communiqué prochainement",
     "payment": "Paiement par Wave, Orange Money, Free Money ou carte bancaire."
   },
   "slots": {
@@ -132,8 +176,6 @@
     "countryOther": "Autre pays",
     "city": "Ville",
     "formationsTitle": "Formations souhaitées",
-    "trioWhole": "Le Trio complet",
-    "trioOr": "ou seulement certaines matières :",
     "levelTitle": "Votre niveau de lecture du Coran",
     "slotsTitle": "Créneaux possibles (plusieurs choix)",
     "message": "Une question, un besoin particulier ? (facultatif)",
@@ -147,7 +189,8 @@
     "successCta": "Passer le test maintenant",
     "successLater": "Vous pourrez aussi le passer plus tard depuis le lien reçu sur WhatsApp.",
     "zoneNational": "Tarif national (Sénégal)",
-    "zoneDiaspora": "Tarif diaspora"
+    "zoneDiaspora": "Tarif international (euros)",
+    "feeLine": "Inscription {i} · Mensualité {m}"
   },
   "evaluation": {
     "title": "Test de niveau",

@@ -41,11 +41,9 @@ export async function submitInscription(
   const message = text(fd, "message", 1000) || null;
   const consent = fd.get("consent") === "on";
 
-  const trioModulesChosen = pick(fd.getAll("trio_modules"), trioModules);
   const formationsChosen = new Set(pick(fd.getAll("formations"), formations));
-  if (trioModulesChosen.length > 0) formationsChosen.add("trio");
-  // Trio complet = les trois modules
-  const modules = formationsChosen.has("trio") && trioModulesChosen.length === 0 ? [...trioModules] : trioModulesChosen;
+  // Colonne conservée pour le suivi des cohortes : le Trio compte pour ses trois matières.
+  const modules = formationsChosen.has("trio") ? [...trioModules] : [];
   const creneauxChosen = pick(fd.getAll("creneaux"), creneaux);
 
   if (

@@ -86,19 +86,15 @@ async function Dashboard({ dict }: { dict: Dictionary }) {
   const actifs = rows.filter((r) => statutsActifs.includes(r.statut));
   const confirmes = actifs.filter((r) => r.statut === "confirme" || r.statut === "paye");
 
-  // Lignes de formation : chaque module du Trio est une ligne de cohorte à part.
-  const lignes = [
-    ...trioModules.map((m) => ({
-      key: m,
-      label: dict.formations.items.trio.modules[m].split(":")[0],
-      match: (r: Candidature) => r.trio_modules.includes(m),
-    })),
-    ...formations.filter((f) => f !== "trio").map((f) => ({
+  // Lignes de cohorte : une par formation ; le Trio compte dans chacune de ses trois matières.
+  const lignes = formations
+    .filter((f) => f !== "trio")
+    .map((f) => ({
       key: f,
       label: dict.formations.items[f].name,
-      match: (r: Candidature) => r.formations.includes(f),
-    })),
-  ];
+      match: (r: Candidature) =>
+        r.formations.includes(f) || ((trioModules as readonly string[]).includes(f) && r.formations.includes("trio")),
+    }));
 
   const signed = new Map<string, string>();
   const paths = rows.flatMap((r) => r.evaluations.map((e) => e.audio_path).filter((p): p is string => !!p));
@@ -187,8 +183,7 @@ async function Dashboard({ dict }: { dict: Dictionary }) {
                   <td className="p-3">{r.prenom} {r.nom} <span className="opacity-60">({r.genre})</span></td>
                   <td className="p-3">{r.pays} · {r.zone_tarifaire}</td>
                   <td className="p-3">
-                    {r.formations.filter((f) => f !== "trio").join(", ")}
-                    {r.trio_modules.length > 0 && <> {r.formations.length > 1 && "· "}Trio : {r.trio_modules.join(", ")}</>}
+                    {r.formations.join(", ")}
                   </td>
                   <td className="p-3">{r.niveau_declare}</td>
                   <td className="p-3">

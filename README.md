@@ -31,9 +31,9 @@ Sans les variables Supabase, l'app fonctionne en **mode démonstration** : les f
 ## Mettre en place Supabase
 
 1. Créer un projet sur supabase.com, région **West EU (Paris)**.
-2. SQL Editor : exécuter `supabase/migrations/0001_init.sql`. Le script crée les tables, la règle des 10 élèves par cohorte, les tarifs et le bucket audio privé.
+2. SQL Editor : exécuter dans l'ordre les scripts de `supabase/migrations/` (`0001_init.sql`, puis `0002_offre_dix_formations.sql`). Ils créent les tables, la règle des 10 élèves par cohorte, les 10 formations avec leurs tarifs et le bucket audio privé.
 3. Copier `URL` et la clé `service_role` dans `.env.local`.
-4. Renseigner les montants en FCFA (national / diaspora) dans `src/lib/catalog.ts`. Ils pourront ensuite être lus depuis la table `tarifs`.
+4. Les tarifs affichés sur le site (inscription et mensualité, FCFA pour le Sénégal, euros à l'international) sont dans `src/lib/catalog.ts`. En cas de changement, mettre aussi à jour la table `tarifs`.
 
 ## Déployer sur Vercel
 

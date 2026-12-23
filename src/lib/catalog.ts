@@ -1,14 +1,29 @@
-// Offre de lancement validée par le Comité de pilotage (CR formulaire, oct. 2026).
+// Offre et tarifs : affiches « Tarifs & inscriptions » Sénégal et International (déc. 2026).
 
-export const formations = ["trio", "coran_tajwid", "lecture_arabe"] as const;
+/** Formations, dans l'ordre des affiches. Le Trio regroupe Fiqh + Sīra + Sciences du Coran. */
+export const formations = [
+  "lecture_coranique",
+  "langue_arabe",
+  "coran_tajwid",
+  "fiqh",
+  "sira",
+  "sciences_coran",
+  "hadith",
+  "aqida",
+  "trio",
+  "soufisme",
+] as const;
 export type FormationId = (typeof formations)[number];
 
-/** Le Trio peut être pris en bloc ou matière par matière. */
-export const trioModules = ["fiqh", "sira", "sciences_coran"] as const;
+/** Matières comprises dans le Trio (chacune peut aussi être suivie seule). */
+export const trioModules = ["fiqh", "sira", "sciences_coran"] as const satisfies readonly FormationId[];
 export type TrioModule = (typeof trioModules)[number];
 
-/** Formations soumises à l'évaluation d'entrée. */
-export const requiresEvaluation: FormationId[] = ["coran_tajwid", "lecture_arabe"];
+/** Formations soumises à l'évaluation de lecture (enregistrement audio + QCM). */
+export const requiresEvaluation: FormationId[] = ["lecture_coranique", "coran_tajwid"];
+
+/** Classe spéciale : admission sur test, organisé par l'Institut. */
+export const requiresAdmission: FormationId[] = ["soufisme"];
 
 /** Ordre de priorité des créneaux issu du formulaire. */
 export const creneaux = ["weekend_soir", "semaine_soir", "weekend_matin", "flexible"] as const;
@@ -25,23 +40,36 @@ export type ZoneTarifaire = "national" | "diaspora";
 export const zoneFromCountry = (countryCode: string): ZoneTarifaire =>
   countryCode.toUpperCase() === "SN" ? "national" : "diaspora";
 
+/** Devise par zone : FCFA au Sénégal, euros à l'international. */
+export const devises: Record<ZoneTarifaire, "XOF" | "EUR"> = { national: "XOF", diaspora: "EUR" };
+
+export type Tarif = { inscription: number; mensualite: number };
+
 /**
- * Tarifs mensuels en FCFA par zone.
- * null = montant pas encore arrêté par le Comité de pilotage → affiché « communiqué prochainement ».
- * À terme, ces valeurs sont lues depuis la table `tarifs` (Supabase).
+ * Frais d'inscription et mensualité par formation et par zone (montants des affiches).
+ * À répercuter dans la table `tarifs` (Supabase) en cas de changement.
  */
-export const tarifs: Record<FormationId | "inscription", Record<ZoneTarifaire, number | null>> = {
-  inscription: { national: null, diaspora: null },
-  trio: { national: null, diaspora: null },
-  coran_tajwid: { national: null, diaspora: null },
-  lecture_arabe: { national: null, diaspora: null },
+export const tarifs: Record<FormationId, Record<ZoneTarifaire, Tarif>> = {
+  lecture_coranique: { national: { inscription: 15000, mensualite: 15000 }, diaspora: { inscription: 25, mensualite: 25 } },
+  langue_arabe:      { national: { inscription: 20000, mensualite: 20000 }, diaspora: { inscription: 35, mensualite: 35 } },
+  coran_tajwid:      { national: { inscription: 15000, mensualite: 20000 }, diaspora: { inscription: 25, mensualite: 35 } },
+  fiqh:              { national: { inscription: 15000, mensualite: 15000 }, diaspora: { inscription: 25, mensualite: 25 } },
+  sira:              { national: { inscription: 15000, mensualite: 15000 }, diaspora: { inscription: 25, mensualite: 25 } },
+  sciences_coran:    { national: { inscription: 20000, mensualite: 20000 }, diaspora: { inscription: 35, mensualite: 35 } },
+  hadith:            { national: { inscription: 15000, mensualite: 15000 }, diaspora: { inscription: 25, mensualite: 25 } },
+  aqida:             { national: { inscription: 20000, mensualite: 20000 }, diaspora: { inscription: 35, mensualite: 35 } },
+  trio:              { national: { inscription: 35000, mensualite: 35000 }, diaspora: { inscription: 55, mensualite: 55 } },
+  soufisme:          { national: { inscription: 25000, mensualite: 25000 }, diaspora: { inscription: 40, mensualite: 40 } },
 };
 
-export const formatFCFA = (amount: number, locale: string) =>
-  new Intl.NumberFormat(locale === "ar" ? "ar-SN" : `${locale}-SN`, {
+/** Montant formaté dans la devise de la zone (chiffres latins, comme sur les affiches). */
+export const formatPrix = (amount: number, zone: ZoneTarifaire, locale: string) =>
+  new Intl.NumberFormat(`${locale}-SN`, {
     style: "currency",
-    currency: "XOF",
+    currency: devises[zone],
+    minimumFractionDigits: 0,
     maximumFractionDigits: 0,
+    numberingSystem: "latn",
   }).format(amount);
 
 /** Pays proposés dans le formulaire (Sénégal en tête, puis diaspora la plus fréquente). */

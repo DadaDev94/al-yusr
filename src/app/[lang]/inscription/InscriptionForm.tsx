@@ -7,10 +7,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import {
   countries,
   creneaux,
+  formatPrix,
   formations,
   niveaux,
   requiresEvaluation,
-  trioModules,
+  tarifs,
   zoneFromCountry,
   type FormationId,
 } from "@/lib/catalog";
@@ -142,23 +143,16 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
                   className={`${check} mt-0.5`}
                 />
                 <span>
-                  <span className="font-semibold">{f === "trio" ? t.trioWhole : formationsDict.items[f].name}</span>
+                  <span className="font-semibold">{formationsDict.items[f].name}</span>
+                  {formationsDict.items[f].note && <span className="text-sm opacity-75"> · {formationsDict.items[f].note}</span>}
                   <span className="block text-sm opacity-75">{formationsDict.items[f].short}</span>
+                  <span className="mt-1 block text-sm font-medium text-or-fonce">
+                    {t.feeLine
+                      .replace("{i}", formatPrix(tarifs[f][zone].inscription, zone, lang))
+                      .replace("{m}", formatPrix(tarifs[f][zone].mensualite, zone, lang))}
+                  </span>
                 </span>
               </label>
-              {f === "trio" && !chosen.has("trio") && (
-                <div className="mt-3 ps-8">
-                  <p className="text-sm opacity-75">{t.trioOr}</p>
-                  <div className="mt-2 space-y-2">
-                    {trioModules.map((m) => (
-                      <label key={m} className="flex items-center gap-3 text-sm">
-                        <input type="checkbox" name="trio_modules" value={m} className="h-4 w-4 accent-vert" />
-                        {formationsDict.items.trio.modules[m]}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           ))}
         </div>
