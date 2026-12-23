@@ -10,8 +10,8 @@ export const formations = [
   "sciences_coran",
   "hadith",
   "aqida",
-  "trio",
   "soufisme",
+  "trio", // offre groupée : toujours après toutes les formations
 ] as const;
 export type FormationId = (typeof formations)[number];
 

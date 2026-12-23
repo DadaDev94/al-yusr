@@ -65,7 +65,7 @@
       "lecture_coranique": {
         "name": "Qur'an reading",
         "note": "complete beginners",
-        "short": "Learn to read the Qur'an from scratch: letters, vowels, then fluent reading.",
+        "short": "Learn to read and write Arabic, and learn to read the Qur'an from scratch: from the letters to the vowels.",
         "forYou": "You cannot read Arabic yet, or you read very slowly."
       },
       "langue_arabe": {
@@ -101,7 +101,7 @@
       "hadith": {
         "name": "Hadith",
         "note": "",
-        "short": "Studying hadiths of the Prophet ﷺ and their teachings for daily life.",
+        "short": "Study the science of the hadiths of the Prophet ﷺ and discover their teachings for daily life.",
         "forYou": "You want to know the words of the Prophet ﷺ and put them into practice."
       },
       "aqida": {
