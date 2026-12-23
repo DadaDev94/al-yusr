@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { messageAvecSite } from "@/lib/whatsapp";
 import { SITE_URL } from "@/lib/site";
 
 // Polices web de substitution : Cabin (proche de Gill Sans), Outfit (proche de Gilroy).
@@ -35,7 +36,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       description: dict.meta.description,
       locale: { fr: "fr_SN", en: "en_US", ar: "ar_SN" }[lang],
       url: `/${lang}`,
+      // Aperçu affiché par WhatsApp, Facebook… quand un lien du site est partagé.
+      images: [{ url: "/brand/apercu-site.png", width: 1200, height: 630, alt: dict.meta.title }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -54,7 +58,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header lang={lang} dict={dict} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} dict={dict} />
-        <WhatsAppButton label={dict.whatsapp.label} message={dict.whatsapp.message} />
+        <WhatsAppButton label={dict.whatsapp.label} message={messageAvecSite(dict.whatsapp.message, lang)} />
       </body>
     </html>
   );

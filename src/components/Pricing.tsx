@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { economieTrio, formatPrix, formations, tarifs, type ZoneTarifaire } from "@/lib/catalog";
-import { whatsappLink } from "@/lib/whatsapp";
+import { messageAvecSite, whatsappLink } from "@/lib/whatsapp";
 import { PricingTabs, type PricingZone } from "./PricingTabs";
 import { SectionHeading } from "./SectionHeading";
 import { IconFleche, IconWhatsApp } from "./icons";
 
 export function Pricing({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const p = dict.pricing;
-  const wa = whatsappLink(dict.whatsapp.message);
+  const wa = whatsappLink(messageAvecSite(dict.whatsapp.message, lang));
 
   // Montants mis en forme côté serveur : affichage identique au rendu et dans le navigateur.
   const zones: PricingZone[] = (["national", "diaspora"] as ZoneTarifaire[]).map((zone) => ({

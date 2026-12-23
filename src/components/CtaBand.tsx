@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { whatsappLink } from "@/lib/whatsapp";
+import { messageAvecSite, whatsappLink } from "@/lib/whatsapp";
 import { IconFleche, IconWhatsApp } from "./icons";
 
 /** Bandeau final d'appel à l'inscription, avec contact WhatsApp. */
 export function CtaBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const wa = whatsappLink(dict.whatsapp.message);
+  const wa = whatsappLink(messageAvecSite(dict.whatsapp.message, lang));
   return (
     <section className="px-4 pb-20">
       <div className="motif-or relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-vert px-6 py-12 text-center text-creme shadow-xl md:px-16 md:py-16">
