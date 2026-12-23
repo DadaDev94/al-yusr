@@ -289,7 +289,9 @@
   },
   "whatsapp": {
     "label": "Message us on WhatsApp",
-    "message": "Assalamu alaykum, I would like information about Al-Yusr Institute."
+    "message": "Assalamu alaykum wa rahmatullahi wa barakatuh,\n\nI am interested in joining Al-Yusr Institute and would like to receive more information about your courses, registration requirements, class schedules, fees and enrollment process.\n\nCould you please guide me on the available programs and help me choose the most suitable one?\n\nJazakum Allahu khayran!",
+    "messageFormation": "Assalamu alaykum wa rahmatullahi wa barakatuh,\n\nI am interested in the “{formation}” course at Al-Yusr Institute and would like to receive more information about its content, registration requirements, class schedules, fees and enrollment process.\n\nCould you please guide me and tell me whether this course suits my level?\n\nJazakum Allahu khayran!",
+    "question": "A question about this course?"
   },
   "footer": {
     "rights": "All rights reserved.",

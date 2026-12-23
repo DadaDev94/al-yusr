@@ -12,6 +12,7 @@ import {
   trioModules,
   type FormationId,
 } from "@/lib/catalog";
+import { whatsappLink } from "@/lib/whatsapp";
 import { IconCheck, IconEvaluation, IconFleche } from "./icons";
 
 type Props = { lang: Locale; dict: Dictionary; detailed?: boolean };
@@ -22,6 +23,17 @@ function Mensualites({ id, lang }: { id: FormationId; lang: Locale }) {
     <span dir="ltr" className="whitespace-nowrap">
       {formatPrix(tarifs[id].national.mensualite, "national", lang)} · {formatPrix(tarifs[id].diaspora.mensualite, "diaspora", lang)}
     </span>
+  );
+}
+
+/** Lien WhatsApp avec un message qui nomme la formation (pages détaillées). */
+function QuestionWhatsApp({ nom, dict, className }: { nom: string; dict: Dictionary; className: string }) {
+  const href = whatsappLink(dict.whatsapp.messageFormation.replace("{formation}", nom));
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {dict.whatsapp.question}
+    </a>
   );
 }
 
@@ -95,6 +107,9 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
                   {dict.nav.inscription}
                   <IconFleche className="h-4 w-4" />
                 </Link>
+                {detailed && (
+                  <QuestionWhatsApp nom={f.name} dict={dict} className="mt-3 block text-center text-xs font-medium text-vert underline-offset-4 hover:underline" />
+                )}
               </div>
             </article>
           );
@@ -136,6 +151,9 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
               {dict.nav.inscription}
               <IconFleche className="h-4 w-4" />
             </Link>
+            {detailed && (
+              <QuestionWhatsApp nom={trio.note ? `${trio.name} (${trio.note})` : trio.name} dict={dict} className="mt-3 block text-center text-xs font-medium text-or underline-offset-4 hover:underline" />
+            )}
           </div>
         </div>
       </article>
