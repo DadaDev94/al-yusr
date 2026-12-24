@@ -44,6 +44,8 @@ export function HeaderClient({ lang, brandArabic, links, cta, labels }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Sur la page d'inscription, le bouton « Je m'inscris » ne mène nulle part : il est masqué.
+  const surCta = pathname === cta.href;
   const isActive = (href: string) => (href === `/${lang}` ? pathname === href : pathname.startsWith(href));
 
   return (
@@ -52,12 +54,12 @@ export function HeaderClient({ lang, brandArabic, links, cta, labels }: Props) {
         scrolled ? "border-or/30 shadow-[0_6px_20px_-12px_rgb(21_63_52/0.35)]" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2 sm:py-3">
         <Link href={`/${lang}`} className="flex shrink-0 items-center gap-3" aria-label="Al-Yusr">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-symbol.svg" alt="" width={48} height={48} className="h-12 w-12" />
+          <img src="/brand/logo-symbol.svg" alt="" width={48} height={48} className="h-10 w-10 sm:h-12 sm:w-12" />
           <span className="leading-tight">
-            <span className="block font-display text-xl font-bold text-vert">Al-Yusr</span>
+            <span className="block font-display text-lg font-bold text-vert sm:text-xl">Al-Yusr</span>
             <span className="block font-arabic text-xs text-vert-texte/80">{brandArabic}</span>
           </span>
         </Link>
@@ -81,16 +83,18 @@ export function HeaderClient({ lang, brandArabic, links, cta, labels }: Props) {
           <span className="hidden sm:block">
             <LanguageSwitcher current={lang} label={labels.language} />
           </span>
-          <Link href={cta.href} className="btn-primary hidden px-5! py-2.5! text-sm sm:inline-flex">
-            {cta.label}
-          </Link>
+          {!surCta && (
+            <Link href={cta.href} className="btn-primary hidden px-5! py-2.5! text-sm sm:inline-flex">
+              {cta.label}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? labels.close : labels.menu}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-vert/15 bg-white text-vert md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-vert/15 bg-white text-vert md:hidden"
           >
             {open ? <IconFermer className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
           </button>
@@ -114,9 +118,11 @@ export function HeaderClient({ lang, brandArabic, links, cta, labels }: Props) {
           ))}
           <div className="mt-3 flex items-center gap-3 border-t border-or/20 pt-4">
             <LanguageSwitcher current={lang} label={labels.language} />
-            <Link href={cta.href} className="btn-primary flex-1">
-              {cta.label}
-            </Link>
+            {!surCta && (
+              <Link href={cta.href} className="btn-primary flex-1">
+                {cta.label}
+              </Link>
+            )}
           </div>
         </nav>
       </div>

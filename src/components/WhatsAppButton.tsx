@@ -1,8 +1,13 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { whatsappLink } from "@/lib/whatsapp";
 
+/** Bouton WhatsApp flottant. Masqué sur la pré-inscription, où il cacherait le bas du formulaire. */
 export function WhatsAppButton({ label, message }: { label: string; message: string }) {
+  const pathname = usePathname();
   const href = whatsappLink(message);
-  if (!href) return null;
+  if (!href || /\/inscription\/?$/.test(pathname)) return null;
   return (
     <a
       href={href}

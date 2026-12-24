@@ -67,7 +67,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <p>© {process.env.BUILD_YEAR} Institut Islamique Al-Yusr. {dict.footer.rights}</p>
           <p className="flex gap-4">
             <span>{dict.footer.legal}</span>
-            <span>{dict.footer.privacy}</span>
+            <Link href={`/${lang}/confidentialite`} className="hover:text-or">{dict.footer.privacy}</Link>
           </p>
         </div>
       </div>
