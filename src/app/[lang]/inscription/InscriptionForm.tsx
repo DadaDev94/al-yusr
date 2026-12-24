@@ -9,6 +9,7 @@ import {
   creneaux,
   formatPrix,
   formations,
+  indicatifs,
   NIVEAU_NON_CONCERNE,
   niveaux,
   niveauxLecteurs,
@@ -16,10 +17,12 @@ import {
   tarifs,
   trioModules,
   zoneFromCountry,
+  type CountryCode,
   type CreneauId,
   type FormationId,
   type NiveauId,
 } from "@/lib/catalog";
+import { SelectDrapeau } from "@/components/SelectDrapeau";
 import { submitInscription, type InscriptionState } from "./actions";
 
 type Props = {
@@ -39,7 +42,11 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
   const [state, action, pending] = useActionState<InscriptionState, FormData>(submitInscription, { status: "idle" });
   const [etape, setEtape] = useState<Etape>(1);
   const [erreurEtape, setErreurEtape] = useState<string | null>(null);
-  const [pays, setPays] = useState("SN");
+  const [pays, setPays] = useState<CountryCode>("SN");
+  // Indicatif WhatsApp : suit le pays de résidence tant que la personne ne l'a pas changé elle-même.
+  const [indicatif, setIndicatif] = useState<CountryCode>("SN");
+  const [indicatifChoisi, setIndicatifChoisi] = useState(false);
+  const [numero, setNumero] = useState("");
   const [chosen, setChosen] = useState<Set<FormationId>>(
     () => new Set((formations as readonly string[]).includes(preselected ?? "") ? [preselected as FormationId] : []),
   );
@@ -64,6 +71,22 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
   }, [etape]);
 
   const zone = zoneFromCountry(pays);
+  const optionsPays = countries.map((c) => ({ code: c, label: countryName(c) }));
+  const optionsIndicatif = countries.map((c) => ({
+    code: c,
+    label: c === "OTHER" ? t.otherDial : countryName(c),
+    detail: c === "OTHER" ? "+…" : `+${indicatifs[c]}`,
+  }));
+  const changerPays = (c: CountryCode) => {
+    setPays(c);
+    if (!indicatifChoisi) setIndicatif(c);
+  };
+  // Numéro complet envoyé au serveur : « +221 771234567 ». Un numéro déjà saisi avec « + » ou « 00 » est gardé tel quel.
+  const brut = numero.trim();
+  const whatsappComplet =
+    !brut || /^(\+|00)/.test(brut) || indicatif === "OTHER"
+      ? brut
+      : `+${indicatifs[indicatif]} ${indicatif === "IT" ? brut : brut.replace(/^0+/, "")}`;
   const prix = (n: number) => formatPrix(n, zone, lang);
   const niveauDemande = [...chosen].some((f) => requiresEvaluation.includes(f));
   const conseilTajwid = chosen.has("lecture_coranique") && !chosen.has("coran_tajwid") && niveau !== null && niveauxLecteurs.includes(niveau);
@@ -161,16 +184,10 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
       {/* Étape 1 : cours */}
       <div hidden={etape !== 1} className="space-y-6">
         <div className={box}>
-          <label className="block">
-            <span className="text-sm font-medium">{t.country} *</span>
-            <select value={pays} onChange={(e) => setPays(e.target.value)} className="input mt-1">
-              {countries.map((c) => (
-                <option key={c} value={c}>
-                  {countryName(c)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <p aria-hidden="true" className="text-sm font-medium">
+            {t.country} *
+          </p>
+          <SelectDrapeau options={optionsPays} value={pays} onChange={changerPays} label={t.country} className="mt-1" />
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs opacity-80">
             <span className={`rounded-full px-3 py-0.5 ${zone === "national" ? "bg-vert text-creme" : "bg-or/30"}`}>
               {zone === "national" ? t.zoneNational : t.zoneDiaspora}
@@ -303,11 +320,37 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
                 </label>
               </div>
             </div>
-            <label className="block">
-              <span className="text-sm font-medium">{t.whatsapp} *</span>
-              <input name="whatsapp" type="tel" required={etape === 3} dir="ltr" autoComplete="tel" placeholder="+221 77 123 45 67" className="input mt-1" />
+            <div>
+              <label htmlFor="whatsapp-numero" className="text-sm font-medium">
+                {t.whatsapp} *
+              </label>
+              <div dir="ltr" className="mt-1 flex gap-2">
+                <SelectDrapeau
+                  options={optionsIndicatif}
+                  value={indicatif}
+                  onChange={(c) => {
+                    setIndicatif(c);
+                    setIndicatifChoisi(true);
+                  }}
+                  label={t.dialCode}
+                  compact
+                  className="w-32 shrink-0"
+                />
+                <input
+                  id="whatsapp-numero"
+                  type="tel"
+                  required={etape === 3}
+                  autoComplete="tel-national"
+                  inputMode="tel"
+                  value={numero}
+                  onChange={(e) => setNumero(e.target.value)}
+                  placeholder={indicatif === "SN" ? "77 123 45 67" : indicatif === "OTHER" ? "+…" : t.phonePlaceholder}
+                  className="input min-w-0 flex-1"
+                />
+              </div>
+              <input type="hidden" name="whatsapp" value={whatsappComplet} />
               <span className="mt-1 block text-xs opacity-70">{t.whatsappHelp}</span>
-            </label>
+            </div>
             <label className="block">
               <span className="text-sm font-medium">{t.email}</span>
               <input name="email" type="email" dir="ltr" autoComplete="email" className="input mt-1" />
