@@ -202,7 +202,7 @@
     "genderF": "Une femme",
     "genderM": "Un homme",
     "whatsapp": "Numéro WhatsApp",
-    "whatsappHelp": "Avec l'indicatif du pays, ex. +221 77 123 45 67",
+    "whatsappHelp": "Choisissez l’indicatif du pays, puis votre numéro.",
     "email": "E-mail (facultatif)",
     "country": "Pays de résidence",
     "countryOther": "Autre pays",
@@ -248,7 +248,10 @@
     "errorStep1": "Choisissez au moins une formation et, si elle est demandée, votre niveau de lecture.",
     "errorStep2": "Choisissez au moins un créneau.",
     "privacyLink": "Politique de confidentialité",
-    "successContact": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif."
+    "successContact": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif.",
+    "dialCode": "Indicatif du pays",
+    "phonePlaceholder": "Votre numéro",
+    "otherDial": "Autre (+…)"
   },
   "evaluation": {
     "title": "Test de niveau",

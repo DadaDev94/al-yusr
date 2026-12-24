@@ -202,7 +202,7 @@
     "genderF": "A woman",
     "genderM": "A man",
     "whatsapp": "WhatsApp number",
-    "whatsappHelp": "Including country code, e.g. +221 77 123 45 67",
+    "whatsappHelp": "Choose the country code, then enter your number.",
     "email": "Email (optional)",
     "country": "Country of residence",
     "countryOther": "Other country",
@@ -248,7 +248,10 @@
     "errorStep1": "Choose at least one course and, if asked, your reading level.",
     "errorStep2": "Choose at least one time slot.",
     "privacyLink": "Privacy policy",
-    "successContact": "We will message you on WhatsApp to confirm your cohort, time slot and fees."
+    "successContact": "We will message you on WhatsApp to confirm your cohort, time slot and fees.",
+    "dialCode": "Country code",
+    "phonePlaceholder": "Your number",
+    "otherDial": "Other (+…)"
   },
   "evaluation": {
     "title": "Placement test",

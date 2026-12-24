@@ -81,6 +81,13 @@ export const formatPrix = (amount: number, zone: ZoneTarifaire, locale: string) 
 
 /** Pays proposés dans le formulaire (Sénégal en tête, puis diaspora la plus fréquente). */
 export const countries = ["SN", "FR", "BE", "IT", "ES", "DE", "GB", "US", "CA", "CI", "ML", "GN", "MR", "GM", "MA", "OTHER"] as const;
+export type CountryCode = (typeof countries)[number];
+
+/** Indicatif téléphonique de chaque pays proposé (« OTHER » : numéro complet saisi avec son indicatif). */
+export const indicatifs: Record<Exclude<CountryCode, "OTHER">, string> = {
+  SN: "221", FR: "33", BE: "32", IT: "39", ES: "34", DE: "49", GB: "44", US: "1", CA: "1",
+  CI: "225", ML: "223", GN: "224", MR: "222", GM: "220", MA: "212",
+};
 
 /** Catégorie affichée sur la carte de chaque formation. */
 export type CategorieId = "coran" | "langue" | "sciences" | "groupe" | "special";
