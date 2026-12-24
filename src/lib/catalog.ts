@@ -20,7 +20,7 @@ export const trioModules = ["fiqh", "sira", "sciences_coran"] as const satisfies
 export type TrioModule = (typeof trioModules)[number];
 
 /** Formations soumises à l'évaluation de lecture (enregistrement audio + QCM). */
-export const requiresEvaluation: FormationId[] = ["lecture_coranique", "coran_tajwid"];
+export const requiresEvaluation: FormationId[] = ["lecture_coranique", "langue_arabe", "coran_tajwid"];
 
 /** Classe spéciale : admission sur test, organisé par l'Institut. */
 export const requiresAdmission: FormationId[] = ["soufisme"];
@@ -29,8 +29,15 @@ export const requiresAdmission: FormationId[] = ["soufisme"];
 export const creneaux = ["weekend_soir", "semaine_soir", "weekend_matin", "flexible"] as const;
 export type CreneauId = (typeof creneaux)[number];
 
-export const niveaux = ["grand_debutant", "intermediaire", "avance", "ne_sait_pas"] as const;
-export type NiveauId = (typeof niveaux)[number];
+export type NiveauId = "grand_debutant" | "intermediaire" | "courant" | "avance" | "ne_sait_pas";
+
+/** Niveau de lecture déclaré (demandé seulement pour les formations avec test de niveau). */
+export const niveaux = ["grand_debutant", "intermediaire", "courant", "avance", "ne_sait_pas"] as const;
+/** Valeur enregistrée quand aucune formation choisie ne demande le niveau de lecture. */
+export const NIVEAU_NON_CONCERNE = "non_concerne";
+
+/** Niveaux de lecture qui relèvent plutôt de Coran & Tajwīd que de la Lecture coranique. */
+export const niveauxLecteurs: NiveauId[] = ["courant", "avance"];
 
 /** Règle d'ouverture des cohortes. */
 export const COHORTE_SEUIL_OUVERTURE = 7;

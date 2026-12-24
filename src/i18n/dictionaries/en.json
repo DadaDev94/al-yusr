@@ -187,8 +187,10 @@
   "levelsList": {
     "grand_debutant": "Complete beginner: I cannot read yet",
     "intermediaire": "Intermediate: I read with difficulty",
-    "avance": "Advanced: I know the basics of Tajwid",
-    "ne_sait_pas": "I don't know my level"
+    "courant": "I read fluently, without the Tajwīd rules",
+    "avance": "Advanced: I know the basics of Tajwīd",
+    "ne_sait_pas": "I don't know my level",
+    "non_concerne": "Not asked (no reading course)"
   },
   "form": {
     "title": "Pre-registration",
@@ -206,7 +208,7 @@
     "countryOther": "Other country",
     "city": "City",
     "formationsTitle": "Courses you are interested in",
-    "levelTitle": "Your Qur'an reading level",
+    "levelTitle": "Your reading level",
     "slotsTitle": "Possible time slots (several choices)",
     "message": "A question or a particular need? (optional)",
     "consent": "I agree to be contacted on WhatsApp by Al-Yusr Institute about my registration.",
@@ -220,7 +222,33 @@
     "successLater": "You can also take it later using the link sent to you on WhatsApp.",
     "zoneNational": "National rate (Senegal)",
     "zoneDiaspora": "International rate (euros)",
-    "feeLine": "Registration {i} · Monthly {m}"
+    "feeLine": "Registration {i} · Monthly {m}",
+    "levelHelp": "Asked for Qur'an reading, Arabic language and Qur'an & Tajwīd.",
+    "stepLabels": [
+      "Courses",
+      "Availability",
+      "Contact details"
+    ],
+    "stepOf": "Step {n} of 3",
+    "next": "Continue",
+    "back": "Back",
+    "countryHelp": "To show the prices for your area.",
+    "feeRegistration": "Registration {i}",
+    "feeMonthly": "Monthly {m}",
+    "trioIncluded": "Already included in the Trio",
+    "lectureHint": "You can already read: Qur'an & Tajwīd will probably suit you better than Qur'an reading, which is designed for complete beginners.",
+    "lectureSwitch": "Choose Qur'an & Tajwīd instead",
+    "slotsTimezone": "Times are Dakar time (GMT, no daylight saving).",
+    "recapTitle": "Summary",
+    "recapRegistration": "Registration fees",
+    "recapMonthly": "Monthly fee",
+    "recapTotal": "Total",
+    "recapFirst": "Registration + first month",
+    "recapNothingNow": "Nothing to pay today: payment is made once your cohort is confirmed.",
+    "errorStep1": "Choose at least one course and, if asked, your reading level.",
+    "errorStep2": "Choose at least one time slot.",
+    "privacyLink": "Privacy policy",
+    "successContact": "We will message you on WhatsApp to confirm your cohort, time slot and fees."
   },
   "evaluation": {
     "title": "Placement test",

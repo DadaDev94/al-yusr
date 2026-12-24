@@ -5,7 +5,9 @@ import {
   countries,
   creneaux,
   formations,
+  NIVEAU_NON_CONCERNE,
   niveaux,
+  requiresEvaluation,
   trioModules,
   zoneFromCountry,
 } from "@/lib/catalog";
@@ -42,6 +44,11 @@ export async function submitInscription(
   const consent = fd.get("consent") === "on";
 
   const formationsChosen = new Set(pick(fd.getAll("formations"), formations));
+  // Le Trio contient déjà Fiqh, Sīra et Sciences du Coran : jamais facturés deux fois.
+  if (formationsChosen.has("trio")) trioModules.forEach((m) => formationsChosen.delete(m));
+  // Niveau de lecture : demandé seulement pour les formations avec test de niveau.
+  const niveauDemande = [...formationsChosen].some((f) => requiresEvaluation.includes(f));
+  const niveauValide = niveauDemande ? (niveaux as readonly string[]).includes(niveau) : niveau === NIVEAU_NON_CONCERNE;
   // Colonne conservée pour le suivi des cohortes : le Trio compte pour ses trois matières.
   const modules = formationsChosen.has("trio") ? [...trioModules] : [];
   const creneauxChosen = pick(fd.getAll("creneaux"), creneaux);
@@ -52,7 +59,7 @@ export async function submitInscription(
     (genre !== "F" && genre !== "M") ||
     !whatsapp ||
     !(countries as readonly string[]).includes(pays) ||
-    !(niveaux as readonly string[]).includes(niveau) ||
+    !niveauValide ||
     formationsChosen.size === 0 ||
     creneauxChosen.length === 0 ||
     !consent

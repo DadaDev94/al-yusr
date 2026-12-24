@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
 
-const pages = ["", "/formations", "/inscription"];
+const pages = ["", "/formations", "/inscription", "/confidentialite"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((page) =>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Institut Islamique Al-Yusr",
-    "description": "Lecture coranique, langue arabe, Coran & Tajwid, Fiqh, Sīra, Sciences du Coran, Hadith, ʿAqīda et Soufisme en ligne, en petites cohortes encadrées."
+    "description": "Lecture coranique, langue arabe, Coran & Tajwīd, Fiqh, Sīra, Sciences du Coran, Hadith, ʿAqīda et Soufisme en ligne, en petites cohortes encadrées."
   },
   "brand": {
     "arabic": "معهد الإسلامي اليسر",
@@ -187,8 +187,10 @@
   "levelsList": {
     "grand_debutant": "Grand débutant : je ne sais pas encore lire",
     "intermediaire": "Intermédiaire : je lis avec difficulté",
-    "avance": "Avancé : je connais les bases du Tajwid",
-    "ne_sait_pas": "Je ne sais pas évaluer mon niveau"
+    "courant": "Je lis couramment, sans les règles du Tajwīd",
+    "avance": "Avancé : je connais les bases du Tajwīd",
+    "ne_sait_pas": "Je ne sais pas évaluer mon niveau",
+    "non_concerne": "Non demandé (aucune formation de lecture)"
   },
   "form": {
     "title": "Pré-inscription",
@@ -206,7 +208,7 @@
     "countryOther": "Autre pays",
     "city": "Ville",
     "formationsTitle": "Formations souhaitées",
-    "levelTitle": "Votre niveau de lecture du Coran",
+    "levelTitle": "Votre niveau de lecture",
     "slotsTitle": "Créneaux possibles (plusieurs choix)",
     "message": "Une question, un besoin particulier ? (facultatif)",
     "consent": "J'accepte d'être contacté(e) sur WhatsApp par l'Institut Al-Yusr au sujet de mon inscription.",
@@ -220,7 +222,33 @@
     "successLater": "Vous pourrez aussi le passer plus tard depuis le lien reçu sur WhatsApp.",
     "zoneNational": "Tarif national (Sénégal)",
     "zoneDiaspora": "Tarif international (euros)",
-    "feeLine": "Inscription {i} · Mensualité {m}"
+    "feeLine": "Inscription {i} · Mensualité {m}",
+    "levelHelp": "Demandé pour la Lecture coranique, la Langue arabe et Coran & Tajwīd.",
+    "stepLabels": [
+      "Cours",
+      "Disponibilités",
+      "Coordonnées"
+    ],
+    "stepOf": "Étape {n} sur 3",
+    "next": "Continuer",
+    "back": "Retour",
+    "countryHelp": "Pour afficher le tarif de votre zone.",
+    "feeRegistration": "Inscription {i}",
+    "feeMonthly": "Mensualité {m}",
+    "trioIncluded": "Déjà inclus dans le Trio",
+    "lectureHint": "Vous savez déjà lire : Coran & Tajwīd vous conviendra sans doute mieux que la Lecture coranique, prévue pour les grands débutants.",
+    "lectureSwitch": "Choisir Coran & Tajwīd à la place",
+    "slotsTimezone": "Horaires à l’heure de Dakar (GMT, sans changement d’heure dans l’année).",
+    "recapTitle": "Récapitulatif",
+    "recapRegistration": "Frais d’inscription",
+    "recapMonthly": "Mensualité",
+    "recapTotal": "Total",
+    "recapFirst": "Inscription + premier mois",
+    "recapNothingNow": "Rien à payer aujourd’hui : le règlement se fait après la confirmation de votre cohorte.",
+    "errorStep1": "Choisissez au moins une formation et, si elle est demandée, votre niveau de lecture.",
+    "errorStep2": "Choisissez au moins un créneau.",
+    "privacyLink": "Politique de confidentialité",
+    "successContact": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif."
   },
   "evaluation": {
     "title": "Test de niveau",

@@ -17,11 +17,11 @@ import { IconCheck, IconEvaluation, IconFleche } from "./icons";
 
 type Props = { lang: Locale; dict: Dictionary; detailed?: boolean };
 
-/** Mensualité dans les deux zones : « 15 000 FCFA · 25 € ». */
-function Mensualites({ id, lang }: { id: FormationId; lang: Locale }) {
+/** Montant dans les deux zones : « 15 000 FCFA · 25 € » (Sénégal · international). */
+function Mensualites({ id, lang, quoi = "mensualite" }: { id: FormationId; lang: Locale; quoi?: "mensualite" | "inscription" }) {
   return (
     <span dir="ltr" className="whitespace-nowrap">
-      {formatPrix(tarifs[id].national.mensualite, "national", lang)} · {formatPrix(tarifs[id].diaspora.mensualite, "diaspora", lang)}
+      {formatPrix(tarifs[id].national[quoi], "national", lang)} · {formatPrix(tarifs[id].diaspora[quoi], "diaspora", lang)}
     </span>
   );
 }
@@ -89,7 +89,7 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
                 <div className="mt-4 rounded-xl bg-creme p-4 text-sm">
                   <p className="font-semibold text-vert">{fd.forYou}</p>
                   <p className="mt-1">{f.forYou}</p>
-                  {requiresEvaluation.includes(id) && <p className="mt-2 text-xs opacity-75">{fd.levels}</p>}
+                  {requiresEvaluation.includes(id) && id !== "lecture_coranique" && <p className="mt-2 text-xs opacity-75">{fd.levels}</p>}
                 </div>
               )}
 
@@ -99,6 +99,9 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
                     <Mensualites id={id} lang={lang} />
                   </span>{" "}
                   <span className="text-vert-texte/70">{fd.perMonth}</span>
+                  <span className="mt-1 block text-xs text-vert-texte/70">
+                    {dict.pricing.registration}{lang === "fr" ? " : " : ": "}<Mensualites id={id} lang={lang} quoi="inscription" />
+                  </span>
                 </p>
                 <Link
                   href={`/${lang}/inscription?formation=${id}`}
@@ -144,8 +147,11 @@ export function FormationCards({ lang, dict, detailed = false }: Props) {
             <p className="mt-5 border-t border-creme/15 pt-4 text-sm text-creme/75">
               <span className="block font-display text-xl font-bold text-or">
                 <Mensualites id="trio" lang={lang} />
-              </span>
+              </span>{" "}
               {fd.perMonth}
+              <span className="mt-1 block text-xs">
+                {dict.pricing.registration}{lang === "fr" ? " : " : ": "}<Mensualites id="trio" lang={lang} quoi="inscription" />
+              </span>
             </p>
             <Link href={`/${lang}/inscription?formation=trio`} className="btn-gold mt-5 w-full">
               {dict.nav.inscription}

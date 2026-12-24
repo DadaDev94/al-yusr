@@ -42,6 +42,7 @@ export function Pricing({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           }}
         />
         <p className="mt-5 text-center text-sm text-vert-texte/80">{p.payment}</p>
+        <p className="mt-1 text-center text-xs text-vert-texte/70">{dict.form.slotsTimezone}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href={`/${lang}/inscription`} className="btn-primary">
             {dict.nav.inscription}
