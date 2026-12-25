@@ -13,6 +13,8 @@
   --color-or-clair: #efe4cf;    /* Or éclairci — fonds d'accent */
   --color-or-texte: #7d6030;    /* Or assombri — petits textes dorés sur fond clair (contraste AA) */
   --color-creme-fonce: #ece4d2; /* Crème soutenu — séparations */
+  --color-vert-moyen: #1d5b49;  /* Vert secondaire — survol des actions principales */
+  --color-bord: #e5dfd0;        /* Bordures et séparateurs du back-office */
 
   --font-sans: var(--font-body), "Gill Sans", "Gill Sans MT", system-ui, sans-serif;
   --font-display: var(--font-title), "Gilroy", system-ui, sans-serif;
@@ -114,4 +116,48 @@ html[lang="ar"] .surtitre {
 }
 .carte-survol {
   @apply hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgb(21_63_52/0.05),0_18px_40px_-16px_rgb(21_63_52/0.28)];
+}
+
+/* ------------------------------------------------------------------
+   Back-office : composants de base (mêmes rayons, hauteurs et espacements partout)
+   (Dans la couche « components » : une classe utilitaire ajoutée à côté peut les ajuster.)
+   Rayons : 0.5rem (champs, boutons) · 0.75rem (cartes). Hauteurs : 2.5rem (normal) · 2rem (petit).
+   ------------------------------------------------------------------ */
+@layer components {
+  .bo-carte {
+    @apply rounded-xl border border-bord bg-white shadow-[0_1px_2px_rgb(21_63_52/0.04)];
+  }
+  .bo-btn {
+    @apply inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-vert px-4 text-sm font-semibold whitespace-nowrap text-creme transition-colors hover:bg-vert-moyen disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .bo-btn-secondaire {
+    @apply inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-bord bg-white px-4 text-sm font-semibold whitespace-nowrap text-vert transition-colors hover:border-vert/30 hover:bg-creme disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .bo-btn-danger {
+    @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .bo-btn-petit {
+    @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-bord bg-white px-3 text-xs font-semibold whitespace-nowrap text-vert transition-colors hover:border-vert/30 hover:bg-creme disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .bo-btn-icone {
+    @apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-vert-texte/70 transition-colors hover:bg-creme hover:text-vert;
+  }
+  .bo-champ {
+    @apply h-10 w-full min-w-0 rounded-lg border border-bord bg-white px-3 text-sm text-vert-texte outline-none transition placeholder:text-vert-texte/40 focus:border-vert/50 focus:ring-3 focus:ring-vert/10 disabled:cursor-not-allowed disabled:bg-creme disabled:opacity-70;
+  }
+  textarea.bo-champ {
+    @apply h-auto py-2 leading-relaxed;
+  }
+  input[type="file"].bo-champ {
+    @apply h-auto py-1.5 text-xs file:me-3 file:rounded-md file:border-0 file:bg-creme file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-vert;
+  }
+  .bo-label {
+    @apply mb-1.5 block text-xs font-medium text-vert-texte/75;
+  }
+  .bo-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
+  .bo-skel {
+    @apply animate-pulse rounded-md bg-creme-fonce/70;
+  }
 }
