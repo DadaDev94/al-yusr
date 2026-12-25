@@ -11,7 +11,7 @@ export default async function ConnexionPage({ params, searchParams }: PageProps<
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
+    <main className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
       {/* Panneau d'identité (grand écran) */}
       <div className="motif-or relative hidden flex-col justify-between bg-vert p-12 text-creme lg:flex">
         <a href={`/${lang}`} className="inline-flex items-center gap-3">
@@ -43,7 +43,7 @@ export default async function ConnexionPage({ params, searchParams }: PageProps<
           </Suspense>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
