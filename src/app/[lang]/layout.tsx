@@ -4,6 +4,7 @@ import { Cabin, Outfit, Noto_Naskh_Arabic } from "next/font/google";
 import "../globals.css";
 import { dirOf, hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { ChromePublic } from "@/components/ChromePublic";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -55,10 +56,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       className={`${body.variable} ${title.variable} ${arabic.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col">
-        <Header lang={lang} dict={dict} />
+        <ChromePublic>
+          <Header lang={lang} dict={dict} />
+        </ChromePublic>
         <main className="flex-1">{children}</main>
-        <Footer lang={lang} dict={dict} />
-        <WhatsAppButton label={dict.whatsapp.label} message={messageAvecSite(dict.whatsapp.message, lang)} />
+        <ChromePublic>
+          <Footer lang={lang} dict={dict} />
+          <WhatsAppButton label={dict.whatsapp.label} message={messageAvecSite(dict.whatsapp.message, lang)} />
+        </ChromePublic>
       </body>
     </html>
   );
