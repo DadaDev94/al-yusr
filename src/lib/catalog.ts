@@ -22,6 +22,9 @@ export type TrioModule = (typeof trioModules)[number];
 /** Formations soumises à l'évaluation de lecture (enregistrement audio + QCM). */
 export const requiresEvaluation: FormationId[] = ["lecture_coranique", "langue_arabe", "coran_tajwid"];
 
+/** Matières avec test de niveau à l'entrée, organisé par l'Institut sur WhatsApp (pas de test en ligne). Le Trio n'en demande pas. */
+export const testParInstitut: FormationId[] = ["fiqh", "sira", "sciences_coran", "hadith"];
+
 /** Classe spéciale : admission sur test, organisé par l'Institut. */
 export const requiresAdmission: FormationId[] = ["soufisme"];
 

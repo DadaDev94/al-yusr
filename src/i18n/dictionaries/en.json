@@ -78,7 +78,7 @@
       "coran_tajwid": {
         "name": "Qur'an & Tajwīd",
         "note": "",
-        "short": "Read the Qur'an correctly with the rules of Tajwīd.",
+        "short": "Learn to read the Qur'an correctly with the foundations of Tajwīd, and memorise it step by step with us.",
         "forYou": "You read with difficulty, want to correct your recitation or deepen your knowledge of Tajwīd."
       },
       "fiqh": {
@@ -147,7 +147,7 @@
       },
       {
         "title": "Take the test",
-        "text": "A short assessment for Qur'an and Arabic."
+        "text": "A short level assessment, depending on the courses you choose."
       },
       {
         "title": "Confirm",
@@ -249,6 +249,7 @@
     "errorStep2": "Choose at least one time slot.",
     "privacyLink": "Privacy policy",
     "successContact": "We will message you on WhatsApp to confirm your cohort, time slot and fees.",
+    "successTestInstitut": "Fiqh, Sīra, Qur'anic Sciences and Hadith require an entry level test: the Institute will contact you on WhatsApp to take it.",
     "dialCode": "Country code",
     "phonePlaceholder": "Your number",
     "otherDial": "Other (+…)"

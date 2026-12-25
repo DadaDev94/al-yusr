@@ -78,7 +78,7 @@
       "coran_tajwid": {
         "name": "Coran & Tajwīd",
         "note": "",
-        "short": "Lire le Coran correctement avec les règles du Tajwīd.",
+        "short": "Apprenez à lire le Coran correctement grâce aux bases du Tajwīd et mémorisez-le progressivement avec nous.",
         "forYou": "Vous lisez avec difficulté, vous voulez corriger votre récitation ou approfondir les règles du Tajwīd."
       },
       "fiqh": {
@@ -147,7 +147,7 @@
       },
       {
         "title": "Je passe le test",
-        "text": "Une courte évaluation pour le Coran et l'arabe."
+        "text": "Une courte évaluation de niveau, selon les formations choisies."
       },
       {
         "title": "Je confirme",
@@ -249,6 +249,7 @@
     "errorStep2": "Choisissez au moins un créneau.",
     "privacyLink": "Politique de confidentialité",
     "successContact": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif.",
+    "successTestInstitut": "Fiqh, Sīra, Sciences du Coran et Hadith demandent un test de niveau à l'entrée : l'Institut vous contactera sur WhatsApp pour le passer.",
     "dialCode": "Indicatif du pays",
     "phonePlaceholder": "Votre numéro",
     "otherDial": "Autre (+…)"
