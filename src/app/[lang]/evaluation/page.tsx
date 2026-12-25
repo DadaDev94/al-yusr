@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { EvaluationForm } from "./EvaluationForm";
+import { ReprendreTest } from "./ReprendreTest";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/evaluation">): Promise<Metadata> {
   const { lang } = await params;
@@ -39,12 +39,7 @@ async function EvaluationContent({
 }) {
   const { c } = await searchParams;
   if (typeof c !== "string" || !c) {
-    return (
-      <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
-        <p>{dict.evaluation.missing}</p>
-        <Link href={`/${lang}/inscription`} className="btn-primary mt-6">{dict.nav.inscription}</Link>
-      </div>
-    );
+    return <ReprendreTest lang={lang} t={dict.evaluation} inscription={dict.nav.inscription} />;
   }
 
   // Les bonnes réponses ne sont jamais envoyées au navigateur.

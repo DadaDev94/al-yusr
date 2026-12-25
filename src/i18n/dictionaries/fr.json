@@ -219,7 +219,7 @@
     "successTitle": "Pré-inscription reçue, BarakaLlahu fikum !",
     "successText": "Prochaine étape : le test de niveau. Il prend environ 10 minutes.",
     "successCta": "Passer le test maintenant",
-    "successLater": "Vous pourrez aussi le passer plus tard depuis le lien reçu sur WhatsApp.",
+    "successLater": "Vous pourrez aussi le passer plus tard : le lien est dans votre message WhatsApp, et le menu « Test de niveau » le retrouve sur cet appareil.",
     "zoneNational": "Tarif national (Sénégal)",
     "zoneDiaspora": "Tarif international (euros)",
     "feeLine": "Inscription {i} · Mensualité {m}",
@@ -248,11 +248,17 @@
     "errorStep1": "Choisissez au moins une formation et, si elle est demandée, votre niveau de lecture.",
     "errorStep2": "Choisissez au moins un créneau.",
     "privacyLink": "Politique de confidentialité",
-    "successContact": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif.",
+    "successContact": "Dernière étape : envoyez-nous votre pré-inscription sur WhatsApp. Nous vous répondrons pour confirmer votre cohorte, votre créneau et votre tarif.",
+    "successContactSansWa": "Nous vous écrivons sur WhatsApp pour confirmer votre cohorte, votre créneau et votre tarif.",
     "successTestInstitut": "Fiqh, Sīra, Sciences du Coran et Hadith demandent un test de niveau à l'entrée : l'Institut vous contactera sur WhatsApp pour le passer.",
     "dialCode": "Indicatif du pays",
     "phonePlaceholder": "Votre numéro",
-    "otherDial": "Autre (+…)"
+    "otherDial": "Autre (+…)",
+    "waButton": "Envoyer ma pré-inscription sur WhatsApp",
+    "waIntro": "Assalamu alaykum, je viens de me pré-inscrire sur le site de l'Institut Al-Yusr.",
+    "waName": "Nom",
+    "waFormations": "Formations",
+    "waTest": "Lien de mon test de niveau"
   },
   "evaluation": {
     "title": "Test de niveau",
@@ -318,7 +324,12 @@
     "submit": "Envoyer mon test",
     "sending": "Envoi…",
     "successTitle": "Test envoyé !",
-    "successText": "Un enseignant écoute votre enregistrement. Vous recevrez votre niveau et votre cohorte sur WhatsApp, in shā' Allah."
+    "successText": "Un enseignant écoute votre enregistrement. Vous recevrez votre niveau et votre cohorte sur WhatsApp, in shā' Allah.",
+    "noLink": "Ouvrez le lien du test reçu dans votre conversation WhatsApp avec l'Institut. Pas encore pré-inscrit ? Commencez par la pré-inscription.",
+    "resumeText": "Vous vous êtes pré-inscrit depuis cet appareil.",
+    "resumeCta": "Passer mon test de niveau",
+    "retakeText": "Un souci avec votre enregistrement ? Vous pouvez repasser le test : l'enseignant écoutera le plus récent.",
+    "retake": "Repasser le test"
   },
   "whatsapp": {
     "label": "Écrire sur WhatsApp",

@@ -24,6 +24,10 @@ import {
   type NiveauId,
 } from "@/lib/catalog";
 import { SelectDrapeau } from "@/components/SelectDrapeau";
+import { IconWhatsApp } from "@/components/icons";
+import { CLE_CANDIDATURE } from "@/lib/evaluation";
+import { SITE_URL } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import { submitInscription, type InscriptionState } from "./actions";
 
 type Props = {
@@ -71,6 +75,15 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
     titreRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [etape]);
 
+  // Pré-inscription gardée sur l'appareil : le menu « Test de niveau » la retrouve plus tard.
+  const idCandidature = state.status === "success" && !state.demo ? state.id : "";
+  useEffect(() => {
+    if (!idCandidature) return;
+    try {
+      localStorage.setItem(CLE_CANDIDATURE, idCandidature);
+    } catch {}
+  }, [idCandidature]);
+
   const zone = zoneFromCountry(pays);
   const optionsPays = countries.map((c) => ({ code: c, label: countryName(c) }));
   const optionsIndicatif = countries.map((c) => ({
@@ -97,17 +110,33 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
   const totalMensualite = choisis.reduce((s, f) => s + tarifs[f][zone].mensualite, 0);
 
   if (state.status === "success") {
+    const lienTest = `${SITE_URL}/${lang}/evaluation?c=${state.id}`;
+    // Message envoyé par l'élève à l'Institut : l'équipe est prévenue et l'élève garde le lien du test dans WhatsApp.
+    const messageWa = [
+      t.waIntro,
+      "",
+      `${t.waName} : ${state.nom}`,
+      `${t.waFormations} : ${choisis.map((f) => formationsDict.items[f].name).join(", ")}`,
+      ...(niveauDemande && state.id ? [`${t.waTest} : ${lienTest}`] : []),
+    ].join("\n");
+    const lienWa = state.id ? whatsappLink(messageWa) : null;
     return (
       <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
         <span className="losange text-3xl text-or" />
         <h2 className="mt-4 font-display text-2xl font-bold text-vert">{t.successTitle}</h2>
         {state.demo && <p className="mx-auto mt-4 max-w-md rounded-lg bg-or/20 p-3 text-sm">{demoText}</p>}
-        <p className="mx-auto mt-4 max-w-md">{t.successContact}</p>
+        <p className="mx-auto mt-4 max-w-md">{lienWa ? t.successContact : t.successContactSansWa}</p>
+        {lienWa && (
+          <a href={lienWa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+            <IconWhatsApp className="h-5 w-5" />
+            {t.waButton}
+          </a>
+        )}
         {testInstitut && <p className="mx-auto mt-4 max-w-md">{t.successTestInstitut}</p>}
         {niveauDemande && state.id && (
           <>
             <p className="mt-4">{t.successText}</p>
-            <Link href={`/${lang}/evaluation?c=${state.id}`} className="btn-primary mt-6">
+            <Link href={`/${lang}/evaluation?c=${state.id}`} className={`${lienWa ? "btn-gold" : "btn-primary"} mt-6`}>
               {t.successCta}
             </Link>
             <p className="mt-4 text-sm opacity-75">{t.successLater}</p>

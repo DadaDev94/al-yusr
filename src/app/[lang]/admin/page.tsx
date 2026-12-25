@@ -9,8 +9,11 @@ import {
   COHORTE_SEUIL_OUVERTURE,
   creneaux,
   formations,
+  requiresEvaluation,
   trioModules,
+  type FormationId,
 } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
 import {
   formationsCohorte,
   niveauCohorteLabel,
@@ -44,12 +47,13 @@ type Candidature = {
   formations: string[];
   creneaux: string[];
   niveau_declare: string;
+  locale: string;
   message: string | null;
   statut: StatutCandidature;
   notes_internes: string | null;
   maj_par: string | null;
   maj_le: string | null;
-  evaluations: { audio_path: string | null; qcm_score: number | null; qcm_total: number | null; sans_lecture: boolean }[];
+  evaluations: { created_at: string; audio_path: string | null; qcm_score: number | null; qcm_total: number | null; sans_lecture: boolean }[];
   cohorte_membres: { cohorte_id: string }[];
 };
 
@@ -139,7 +143,7 @@ async function Dashboard({
     db
       .from("candidatures")
       .select(
-        "id, created_at, prenom, nom, genre, whatsapp, email, pays, ville, zone_tarifaire, formations, creneaux, niveau_declare, message, statut, notes_internes, maj_par, maj_le, evaluations(audio_path, qcm_score, qcm_total, sans_lecture), cohorte_membres(cohorte_id)",
+        "id, created_at, prenom, nom, genre, whatsapp, email, pays, ville, zone_tarifaire, formations, creneaux, niveau_declare, locale, message, statut, notes_internes, maj_par, maj_le, evaluations(created_at, audio_path, qcm_score, qcm_total, sans_lecture), cohorte_membres(cohorte_id)",
       )
       .order("created_at", { ascending: false }),
     db
@@ -441,7 +445,11 @@ async function Dashboard({
           </thead>
           <tbody>
             {visibles.map((r) => {
-              const ev = r.evaluations[0];
+              // Le test peut être repassé : on montre le plus récent.
+              const ev = r.evaluations.toSorted((a, b) => b.created_at.localeCompare(a.created_at))[0];
+              const lienTest = r.formations.some((f) => requiresEvaluation.includes(f as FormationId))
+                ? whatsappLink(messageTest(r.prenom, r.locale, r.id), r.whatsapp)
+                : null;
               const wa = whatsappLink(`Assalamu alaykum ${r.prenom}, ici l'Institut Al-Yusr.`, r.whatsapp);
               const sesCohortes = r.cohorte_membres.map((m) => cohorteById.get(m.cohorte_id)).filter((c): c is Cohorte => !!c);
               return (
@@ -473,12 +481,20 @@ async function Dashboard({
                       <span className="text-xs opacity-60">Test à passer</span>
                     ) : (
                       <div className="mt-1 space-y-1 text-xs">
-                        <div>QCM {ev.qcm_score}/{ev.qcm_total}</div>
+                        <div>
+                          QCM {ev.qcm_score}/{ev.qcm_total}
+                          {r.evaluations.length > 1 && <span className="opacity-60"> · {r.evaluations.length} essais, le dernier affiché</span>}
+                        </div>
                         {ev.sans_lecture && <div className="opacity-70">Ne lit pas encore</div>}
                         {ev.audio_path && signed.get(ev.audio_path) && (
                           <audio controls preload="none" src={signed.get(ev.audio_path)} className="h-8 w-52" />
                         )}
                       </div>
+                    )}
+                    {lienTest && (
+                      <a href={lienTest} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs font-medium text-[#128C7E] underline">
+                        Envoyer le lien du test
+                      </a>
                     )}
                   </td>
                   <td className="p-3 text-xs">
@@ -519,4 +535,16 @@ async function Dashboard({
       </div>
     </>
   );
+}
+
+/** Message WhatsApp à l'élève avec le lien de son test de niveau, dans la langue choisie à la pré-inscription. */
+function messageTest(prenom: string, locale: string, id: string): string {
+  const lang = locale === "en" || locale === "ar" ? locale : "fr";
+  const lien = `${SITE_URL}/${lang}/evaluation?c=${id}`;
+  const textes = {
+    fr: `Assalamu alaykum ${prenom}, ici l'Institut Al-Yusr. Voici le lien de votre test de niveau (environ 10 minutes) :`,
+    en: `Assalamu alaykum ${prenom}, this is the Al-Yusr Institute. Here is the link to your placement test (about 10 minutes):`,
+    ar: `السلام عليكم ${prenom}، معكم معهد اليسر. هذا رابط اختبار المستوى (نحو عشر دقائق):`,
+  };
+  return `${textes[lang]}\n\n${lien}`;
 }
