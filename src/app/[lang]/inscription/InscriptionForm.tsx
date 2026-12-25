@@ -15,6 +15,7 @@ import {
   niveauxLecteurs,
   requiresEvaluation,
   tarifs,
+  testParInstitut,
   trioModules,
   zoneFromCountry,
   type CountryCode,
@@ -89,6 +90,7 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
       : `+${indicatifs[indicatif]} ${indicatif === "IT" ? brut : brut.replace(/^0+/, "")}`;
   const prix = (n: number) => formatPrix(n, zone, lang);
   const niveauDemande = [...chosen].some((f) => requiresEvaluation.includes(f));
+  const testInstitut = [...chosen].some((f) => testParInstitut.includes(f));
   const conseilTajwid = chosen.has("lecture_coranique") && !chosen.has("coran_tajwid") && niveau !== null && niveauxLecteurs.includes(niveau);
   const choisis = formations.filter((f) => chosen.has(f));
   const totalInscription = choisis.reduce((s, f) => s + tarifs[f][zone].inscription, 0);
@@ -101,6 +103,7 @@ export function InscriptionForm({ lang, t, formationsDict, slots, levels, demoTe
         <h2 className="mt-4 font-display text-2xl font-bold text-vert">{t.successTitle}</h2>
         {state.demo && <p className="mx-auto mt-4 max-w-md rounded-lg bg-or/20 p-3 text-sm">{demoText}</p>}
         <p className="mx-auto mt-4 max-w-md">{t.successContact}</p>
+        {testInstitut && <p className="mx-auto mt-4 max-w-md">{t.successTestInstitut}</p>}
         {niveauDemande && state.id && (
           <>
             <p className="mt-4">{t.successText}</p>

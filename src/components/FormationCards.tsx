@@ -7,6 +7,7 @@ import {
   formatPrix,
   formations,
   requiresAdmission,
+  testParInstitut,
   requiresEvaluation,
   tarifs,
   trioModules,
@@ -37,11 +38,11 @@ function QuestionWhatsApp({ nom, lang, dict, className }: { nom: string; lang: L
   );
 }
 
-/** Badge « test » : évaluation de lecture ou admission sur test. */
+/** Badge « test » : évaluation de lecture, test de niveau par l'Institut ou admission sur test. */
 function BadgeTest({ id, dict, sombre = false }: { id: FormationId; dict: Dictionary; sombre?: boolean }) {
   const label = requiresAdmission.includes(id)
     ? dict.formations.admissionRequired
-    : requiresEvaluation.includes(id)
+    : requiresEvaluation.includes(id) || testParInstitut.includes(id)
       ? dict.formations.evaluationRequired
       : null;
   if (!label) return null;
