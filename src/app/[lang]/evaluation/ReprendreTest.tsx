@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { CLE_CANDIDATURE } from "@/lib/evaluation";
 
 type Props = {
@@ -12,16 +12,20 @@ type Props = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** Pré-inscription gardée sur cet appareil (null au rendu serveur et s'il n'y en a pas). */
+function lireCandidature(): string | null {
+  try {
+    const v = localStorage.getItem(CLE_CANDIDATURE);
+    return v && UUID.test(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+const sansAbonnement = () => () => {};
+
 /** Page « Test de niveau » ouverte sans lien : propose la pré-inscription faite sur cet appareil, s'il y en a une. */
 export function ReprendreTest({ lang, t, inscription }: Props) {
-  const [id, setId] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem(CLE_CANDIDATURE);
-      if (v && UUID.test(v)) setId(v);
-    } catch {}
-  }, []);
+  const id = useSyncExternalStore(sansAbonnement, lireCandidature, () => null);
 
   return (
     <div className="rounded-2xl bg-white p-8 text-center shadow-sm">

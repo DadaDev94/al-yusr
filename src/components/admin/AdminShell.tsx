@@ -24,7 +24,7 @@ const sAbonner = (f: () => void) => {
 /** Nom de la rubrique affiché dans la barre du haut, d'après l'adresse. */
 function rubrique(pathname: string): string {
   const p = pathname.replace(/^\/[a-z]{2}\/admin/, "");
-  if (p.startsWith("/candidats")) return "Candidats";
+  if (p.startsWith("/candidat")) return "Candidats";
   if (p.startsWith("/cohorte")) return "Cohortes";
   if (p.startsWith("/equipe")) return "Équipe";
   if (p.startsWith("/compte")) return "Mon compte";

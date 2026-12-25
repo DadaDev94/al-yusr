@@ -11,7 +11,7 @@ export type LienNav = { id: keyof typeof icones; href: string; label: string };
 export function NavLiens({ liens }: { liens: LienNav[] }) {
   const pathname = usePathname();
   const actif = (l: LienNav) =>
-    l.id === "tableau" ? pathname === l.href : l.id === "cohortes" ? pathname.startsWith(l.href.replace(/s$/, "")) : pathname.startsWith(l.href);
+    l.id === "tableau" ? pathname === l.href : l.id === "cohortes" || l.id === "candidats" ? pathname.startsWith(l.href.replace(/s$/, "")) : pathname.startsWith(l.href);
   return (
     <nav>
       <ul className="space-y-1">
