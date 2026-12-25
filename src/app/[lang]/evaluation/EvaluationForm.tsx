@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { CLE_CANDIDATURE } from "@/lib/evaluation";
 import { submitEvaluation, type EvaluationState } from "./actions";
 
 type Question = { q: string; options: string[] };
@@ -20,7 +21,21 @@ function pickMimeType() {
   return candidates.find((m) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(m));
 }
 
-export function EvaluationForm({ candidatureId, t, questions, demoText, serverError }: Props) {
+/** Le test peut être repassé autant de fois que nécessaire : chaque essai repart d'un formulaire vide. */
+export function EvaluationForm(props: Props) {
+  const [essai, setEssai] = useState(0);
+
+  // Lien ouvert depuis WhatsApp : on garde la pré-inscription sur l'appareil pour le menu « Test de niveau ».
+  useEffect(() => {
+    try {
+      localStorage.setItem(CLE_CANDIDATURE, props.candidatureId);
+    } catch {}
+  }, [props.candidatureId]);
+
+  return <Essai key={essai} {...props} repasser={() => setEssai((n) => n + 1)} />;
+}
+
+function Essai({ candidatureId, t, questions, demoText, serverError, repasser }: Props & { repasser: () => void }) {
   const [state, action, pending] = useActionState<EvaluationState, FormData>(submitEvaluation, { status: "idle" });
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -92,6 +107,17 @@ export function EvaluationForm({ candidatureId, t, questions, demoText, serverEr
         <h2 className="mt-4 font-display text-2xl font-bold text-vert">{t.successTitle}</h2>
         <p className="mt-3">{t.successText}</p>
         {state.demo && <p className="mx-auto mt-4 max-w-md rounded-lg bg-or/20 p-3 text-sm">{demoText}</p>}
+        <p className="mx-auto mt-6 max-w-md text-sm opacity-75">{t.retakeText}</p>
+        <button
+          type="button"
+          onClick={() => {
+            repasser();
+            window.scrollTo({ top: 0 });
+          }}
+          className="mt-3 text-sm font-semibold text-vert underline"
+        >
+          {t.retake}
+        </button>
       </div>
     );
   }

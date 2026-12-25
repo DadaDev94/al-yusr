@@ -219,7 +219,7 @@
     "successTitle": "Pre-registration received, BarakaLlahu fikum!",
     "successText": "Next step: the placement test. It takes about 10 minutes.",
     "successCta": "Take the test now",
-    "successLater": "You can also take it later using the link sent to you on WhatsApp.",
+    "successLater": "You can also take it later: the link is in your WhatsApp message, and the “Placement test” menu finds it on this device.",
     "zoneNational": "National rate (Senegal)",
     "zoneDiaspora": "International rate (euros)",
     "feeLine": "Registration {i} · Monthly {m}",
@@ -248,11 +248,17 @@
     "errorStep1": "Choose at least one course and, if asked, your reading level.",
     "errorStep2": "Choose at least one time slot.",
     "privacyLink": "Privacy policy",
-    "successContact": "We will message you on WhatsApp to confirm your cohort, time slot and fees.",
+    "successContact": "Last step: send us your pre-registration on WhatsApp. We will reply to confirm your cohort, time slot and fees.",
+    "successContactSansWa": "We will message you on WhatsApp to confirm your cohort, time slot and fees.",
     "successTestInstitut": "Fiqh, Sīra, Qur'anic Sciences and Hadith require an entry level test: the Institute will contact you on WhatsApp to take it.",
     "dialCode": "Country code",
     "phonePlaceholder": "Your number",
-    "otherDial": "Other (+…)"
+    "otherDial": "Other (+…)",
+    "waButton": "Send my pre-registration on WhatsApp",
+    "waIntro": "Assalamu alaykum, I have just pre-registered on the Al-Yusr Institute website.",
+    "waName": "Name",
+    "waFormations": "Courses",
+    "waTest": "Link to my placement test"
   },
   "evaluation": {
     "title": "Placement test",
@@ -318,7 +324,12 @@
     "submit": "Send my test",
     "sending": "Sending…",
     "successTitle": "Test sent!",
-    "successText": "A teacher will listen to your recording. You will receive your level and cohort on WhatsApp, in shā' Allah."
+    "successText": "A teacher will listen to your recording. You will receive your level and cohort on WhatsApp, in shā' Allah.",
+    "noLink": "Open the test link in your WhatsApp conversation with the Institute. Not pre-registered yet? Start with the pre-registration.",
+    "resumeText": "You pre-registered from this device.",
+    "resumeCta": "Take my placement test",
+    "retakeText": "A problem with your recording? You can take the test again: the teacher will listen to the most recent one.",
+    "retake": "Take the test again"
   },
   "whatsapp": {
     "label": "Message us on WhatsApp",

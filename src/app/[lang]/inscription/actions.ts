@@ -17,7 +17,7 @@ import { normalizePhone } from "@/lib/whatsapp";
 export type InscriptionState =
   | { status: "idle" }
   | { status: "error"; error: "required" | "server" }
-  | { status: "success"; id: string; demo: boolean };
+  | { status: "success"; id: string; demo: boolean; nom: string };
 
 const pick = <T extends string>(values: FormDataEntryValue[], allowed: readonly T[]) =>
   values.map(String).filter((v): v is T => (allowed as readonly string[]).includes(v));
@@ -29,7 +29,7 @@ export async function submitInscription(
   fd: FormData,
 ): Promise<InscriptionState> {
   // Champ piège anti-robots : rempli uniquement par les robots.
-  if (text(fd, "website")) return { status: "success", id: "", demo: true };
+  if (text(fd, "website")) return { status: "success", id: "", demo: true, nom: "" };
 
   const locale = text(fd, "locale", 2);
   const prenom = text(fd, "prenom");
@@ -88,7 +88,7 @@ export async function submitInscription(
   const db = supabaseAdmin();
   if (!db) {
     console.info("[démo] pré-inscription non enregistrée :", row);
-    return { status: "success", id: crypto.randomUUID(), demo: true };
+    return { status: "success", id: crypto.randomUUID(), demo: true, nom: `${prenom} ${nom}` };
   }
 
   const { data, error } = await db.from("candidatures").insert(row).select("id").single();
@@ -96,5 +96,5 @@ export async function submitInscription(
     console.error("Erreur d'enregistrement de la candidature", error);
     return { status: "error", error: "server" };
   }
-  return { status: "success", id: data.id, demo: false };
+  return { status: "success", id: data.id, demo: false, nom: `${prenom} ${nom}` };
 }
