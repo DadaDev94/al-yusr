@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ArrowRight, BadgeCheck, CircleAlert, ClipboardCheck, Filter, GraduationCap, Inbox, Plus, RotateCcw, Users, type LucideIcon } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { COHORTE_CAPACITE_MAX, COHORTE_SEUIL_OUVERTURE, creneaux } from "@/lib/catalog";
+import { COHORTE_CAPACITE_MAX, creneaux } from "@/lib/catalog";
 import { formationsCohorte, statutCandidatureLabel, statutsCandidature } from "@/lib/admin";
 import { EnTetePage, EtatVide, SquelettePage, TitreSection } from "@/components/admin/ui";
 import { exigerMembre } from "./AdminBar";
@@ -25,11 +25,11 @@ export default async function AdminPage({ params, searchParams }: PageProps<"/[l
   );
 }
 
-/** Pastille d'effectif : verte au seuil d'ouverture, dorée en dessous ; au-delà de la capacité, nombre de cohortes nécessaires. */
+/** Pastille d'effectif ; au-delà de la capacité d'une cohorte, nombre de cohortes nécessaires. */
 function Jauge({ n, href, titre }: { n: number; href?: string; titre?: string }) {
   const cohortes = Math.ceil(n / COHORTE_CAPACITE_MAX);
   if (n === 0) return <span className="text-sm text-vert-texte/30">0</span>;
-  const couleur = n >= COHORTE_SEUIL_OUVERTURE ? "bg-vert text-creme hover:bg-vert-moyen" : "bg-or-clair text-or-texte hover:bg-or/50";
+  const couleur = "bg-vert-clair text-vert hover:bg-vert hover:text-creme";
   const classe = `inline-flex h-7 min-w-9 items-center justify-center rounded-full px-2.5 text-sm font-bold tabular-nums transition-colors ${couleur}`;
   return (
     <span className="inline-flex flex-col items-center gap-0.5">
@@ -124,7 +124,7 @@ async function Dashboard({
     <>
       <EnTetePage
         titre="Constitution des cohortes"
-        description="Suivez la demande par formation et par créneau. Quand une case passe au vert, le seuil d'ouverture est atteint : vous pouvez créer la cohorte."
+        description="Suivez la demande par formation et par créneau, puis créez les cohortes quand vous le jugez utile."
         actions={
           <>
             <Link href={`/${lang}/admin/candidats`} className="bo-btn-secondaire">
@@ -204,24 +204,11 @@ async function Dashboard({
           </p>
         )}
 
-        {/* Règle d'ouverture, rappelée en clair */}
-        <p className="mb-2 text-xs font-semibold text-vert-texte/70">Règle d&apos;ouverture, selon le nombre d&apos;élèves confirmés :</p>
-        <ol className="mb-4 grid gap-2 text-xs sm:grid-cols-3">
-          <li className="flex items-center gap-2.5 rounded-lg border border-bord bg-white px-3 py-2">
-            <span className="inline-flex h-6 min-w-8 items-center justify-center rounded-full bg-or-clair px-2 font-bold text-or-texte">&lt; {COHORTE_SEUIL_OUVERTURE}</span>
-            <span>Attente ou regroupement</span>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-lg border border-bord bg-white px-3 py-2">
-            <span className="inline-flex h-6 min-w-8 items-center justify-center rounded-full bg-vert px-2 font-bold text-creme">
-              {COHORTE_SEUIL_OUVERTURE}–{COHORTE_CAPACITE_MAX}
-            </span>
-            <span>Ouverture de la cohorte</span>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-lg border border-bord bg-white px-3 py-2">
-            <span className="inline-flex h-6 min-w-8 items-center justify-center rounded-full bg-vert px-2 font-bold text-creme">&gt; {COHORTE_CAPACITE_MAX}</span>
-            <span>Nouvelle cohorte en plus</span>
-          </li>
-        </ol>
+        {/* Pas de minimum d'ouverture : seule la capacité maximale est rappelée */}
+        <p className="mb-4 text-xs text-vert-texte/70">
+          Pas de nombre minimum : vous ouvrez une cohorte quand vous le décidez, même avec 2 élèves. Capacité maximale : {COHORTE_CAPACITE_MAX} élèves
+          par cohorte (au-delà, le tableau indique combien de cohortes il faudrait).
+        </p>
 
         {demande.length === 0 ? (
           tableauFiltre ? (
