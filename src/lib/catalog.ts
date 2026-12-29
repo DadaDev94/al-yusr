@@ -42,8 +42,10 @@ export const NIVEAU_NON_CONCERNE = "non_concerne";
 /** Niveaux de lecture qui relèvent plutôt de Coran & Tajwīd que de la Lecture coranique. */
 export const niveauxLecteurs: NiveauId[] = ["courant", "avance"];
 
-/** Règle d'ouverture des cohortes. */
-export const COHORTE_SEUIL_OUVERTURE = 7;
+/**
+ * Capacité maximale d'une cohorte. Pas de minimum : la personne qui crée la cohorte décide quand l'ouvrir,
+ * même avec 2 élèves (décision de l'Institut, déc. 2026).
+ */
 export const COHORTE_CAPACITE_MAX = 10;
 
 export type ZoneTarifaire = "national" | "diaspora";

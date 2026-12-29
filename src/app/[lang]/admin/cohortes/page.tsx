@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ArrowRight, Archive, CircleAlert, Layers, Plus, Save, UserMinus, UserPlus } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { COHORTE_CAPACITE_MAX, COHORTE_SEUIL_OUVERTURE, creneaux } from "@/lib/catalog";
+import { COHORTE_CAPACITE_MAX, creneaux } from "@/lib/catalog";
 import {
   formationsCohorte,
   niveauCohorteLabel,
@@ -43,11 +43,9 @@ export default async function CohortesPage({ params, searchParams }: PageProps<"
   );
 }
 
-/** Remplissage de la cohorte, avec un repère au seuil d'ouverture. */
+/** Remplissage de la cohorte par rapport à sa capacité. */
 function Effectif({ n, capacite }: { n: number; capacite: number }) {
-  const ouvrable = n >= COHORTE_SEUIL_OUVERTURE;
   const pct = Math.min(100, Math.round((100 * n) / Math.max(1, capacite)));
-  const seuil = Math.min(100, (100 * COHORTE_SEUIL_OUVERTURE) / Math.max(1, capacite));
   return (
     <div className="w-full sm:w-44">
       <p className="flex items-baseline justify-between text-xs">
@@ -57,17 +55,15 @@ function Effectif({ n, capacite }: { n: number; capacite: number }) {
         </span>
       </p>
       <div
-        className="relative mt-1.5 h-2 rounded-full bg-creme-fonce"
+        className="mt-1.5 h-2 rounded-full bg-creme-fonce"
         role="meter"
         aria-valuemin={0}
         aria-valuemax={capacite}
         aria-valuenow={n}
-        aria-label={`${n} élèves sur ${capacite}, ouverture à ${COHORTE_SEUIL_OUVERTURE}`}
+        aria-label={`${n} élèves sur ${capacite} places`}
       >
-        <div className={`h-full rounded-full transition-[width] ${ouvrable ? "bg-vert" : "bg-or"}`} style={{ width: `${pct}%` }} />
-        {seuil < 100 && <span aria-hidden className="absolute -top-0.5 h-3 w-0.5 rounded bg-vert-texte/40" style={{ insetInlineStart: `${seuil}%` }} />}
+        <div className="h-full rounded-full bg-vert transition-[width]" style={{ width: `${pct}%` }} />
       </div>
-      <p className="mt-1 text-[11px] text-vert-texte/50">Ouverture à {COHORTE_SEUIL_OUVERTURE} élèves</p>
     </div>
   );
 }
@@ -239,8 +235,8 @@ async function Cohortes({
         titre="Cohortes"
         description={
           <>
-            Créez une cohorte quand un créneau atteint {COHORTE_SEUIL_OUVERTURE} élèves confirmés (capacité : {COHORTE_CAPACITE_MAX}), puis ajoutez-y les candidats
-            concernés. Le suivi de chaque cohorte (Meet, présences, devoirs) se fait depuis sa carte.
+            Créez une cohorte quand vous le décidez, sans nombre minimum d&apos;élèves (capacité maximale : {COHORTE_CAPACITE_MAX}), puis ajoutez-y les
+            candidats concernés. Le suivi de chaque cohorte (Meet, présences, devoirs) se fait depuis sa carte.
           </>
         }
       />
@@ -326,7 +322,7 @@ async function Cohortes({
         <EtatVide
           icone={Layers}
           titre="Aucune cohorte en cours"
-          texte="Créez-en une quand une case du tableau de bord passe au vert."
+          texte="Créez-en une à partir de la demande affichée sur le tableau de bord."
           action={
             <Link href={`/${lang}/admin`} className="bo-btn-secondaire">
               Voir la demande
